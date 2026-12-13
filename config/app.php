@@ -34,6 +34,13 @@ load_env_file(dirname(__DIR__) . '/.env');
 // Setel zona waktu aplikasi
 date_default_timezone_set(getenv('APP_TIMEZONE') ?: 'Asia/Jakarta');
 
+$databaseUrl = trim((string)(getenv('DATABASE_URL') ?: ''));
+$parsedDb = $databaseUrl !== '' ? parse_url($databaseUrl) : false;
+$parsedDbQuery = [];
+if (is_array($parsedDb) && !empty($parsedDb['query'])) {
+    parse_str($parsedDb['query'], $parsedDbQuery);
+}
+
 // Kembalikan konfigurasi terpusat
 return [
     'name' => getenv('APP_NAME') ?: 'CashFlash',
@@ -45,12 +52,13 @@ return [
     'session_name' => getenv('SESSION_NAME') ?: 'cashflash_session',
     'session_lifetime' => max(600, (int)(getenv('SESSION_LIFETIME') ?: 7200)),
     'db' => [
-        'host' => getenv('DB_HOST') ?: '127.0.0.1',
-        'port' => getenv('DB_PORT') ?: '5432',
-        'name' => getenv('DB_NAME') ?: 'cashflash',
-        'user' => getenv('DB_USER') ?: 'postgres',
-        'password' => getenv('DB_PASSWORD') ?: '',
-        'sslmode' => getenv('DB_SSLMODE') ?: 'prefer',
+        'host' => getenv('DB_HOST') ?: (is_array($parsedDb) && !empty($parsedDb['host']) ? $parsedDb['host'] : '127.0.0.1'),
+        'port' => getenv('DB_PORT') ?: (is_array($parsedDb) && !empty($parsedDb['port']) ? (string)$parsedDb['port'] : '5432'),
+        'name' => getenv('DB_NAME') ?: (is_array($parsedDb) && !empty($parsedDb['path']) ? ltrim($parsedDb['path'], '/') : 'cashflash'),
+        'user' => getenv('DB_USER') ?: (is_array($parsedDb) && isset($parsedDb['user']) ? rawurldecode($parsedDb['user']) : 'postgres'),
+        'password' => getenv('DB_PASSWORD') !== false ? (string)getenv('DB_PASSWORD') : (is_array($parsedDb) && isset($parsedDb['pass']) ? rawurldecode($parsedDb['pass']) : ''),
+        'sslmode' => getenv('DB_SSLMODE') ?: (string)($parsedDbQuery['sslmode'] ?? 'prefer'),
+        'sslrootcert' => getenv('DB_SSLROOTCERT') ?: (string)($parsedDbQuery['sslrootcert'] ?? ''),
     ],
     'gemini' => [
         'key' => getenv('GEMINI_API_KEY') ?: '',

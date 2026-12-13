@@ -34,13 +34,33 @@ final class Database
             $d = $GLOBALS['config']['db'];
         }
 
+        $sslMode = (string)($d['sslmode'] ?? 'prefer');
+        $sslRootCert = trim((string)($d['sslrootcert'] ?? ''));
+        if ($sslRootCert === '' && in_array($sslMode, ['verify-ca', 'verify-full'], true)) {
+            // Pada Windows/XAMPP libpq tidak selalu memiliki root.crt bawaan; gunakan CA bundle PHP/sistem jika tersedia.
+            foreach ([
+                (string)ini_get('openssl.cafile'),
+                (string)ini_get('curl.cainfo'),
+                '/etc/ssl/certs/ca-certificates.crt',
+                '/etc/pki/tls/certs/ca-bundle.crt',
+            ] as $candidate) {
+                if ($candidate !== '' && is_file($candidate)) {
+                    $sslRootCert = $candidate;
+                    break;
+                }
+            }
+        }
+
         $dsn = sprintf(
             'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s;connect_timeout=10',
             $d['host'] ?? '127.0.0.1',
             $d['port'] ?? '5432',
             $d['name'] ?? 'cashflash',
-            $d['sslmode'] ?? 'prefer'
+            $sslMode
         );
+        if ($sslRootCert !== '') {
+            $dsn .= ';sslrootcert=' . str_replace('\\', '/', $sslRootCert);
+        }
 
         self::$pdo = new PDO($dsn, (string)($d['user'] ?? 'postgres'), (string)($d['password'] ?? ''), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
