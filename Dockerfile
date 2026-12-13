@@ -2,6 +2,7 @@ FROM php:8.3-apache
 
 # Dependensi PostgreSQL, XML, dan upload
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     libpq-dev \
     libxml2-dev \
     curl \

@@ -11,6 +11,13 @@ Dokumen ini menjelaskan cara menghubungkan server MCP CashFlash ke aplikasi chat
 
 ## 0. Ringkasan cepat
 
+### Deploy CashFlash saat ini
+
+- MCP endpoint: `https://cashflash-e8740f67.easyhost.fun/mcp.php`
+- OAuth issuer: `https://cashflash-e8740f67.easyhost.fun`
+- Claude dan ChatGPT Web: daftarkan URL MCP di atas, pilih OAuth, lalu login ke CashFlash dan setujui scope yang diminta.
+- Agent/klien yang memakai Bearer token: buat Personal Access Token dari halaman `/mcp-tokens.php`, lalu gunakan header `Authorization: Bearer <token>`.
+
 | Aplikasi | Mode yang disarankan | Butuh HTTPS publik? |
 |---|---|---|
 | **Claude Desktop** (Windows/macOS) | Lokal `stdio` lewat `claude_desktop_config.json` | Tidak |

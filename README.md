@@ -160,7 +160,7 @@ Aplikasi ringan tanpa `composer`, `node_modules`, atau build tools. Dockerfile d
 
 ### 3. Cloud PaaS (Railway / Render / Heroku / Fly.io)
 - Tambahkan plugin PostgreSQL dan impor `database/schema.sql`.
-- Isi variabel environment di dashboard sesuai `.env.example`. Wajib: `APP_URL`, `APP_ENV=production`, `APP_DEBUG=false`, `DB_*`, dan `DB_SSLMODE=require`.
+- Isi variabel environment di dashboard sesuai `.env.example`. Wajib: `APP_URL`, `APP_ENV=production`, `APP_DEBUG=false`, dan `DB_*`. Untuk DB cloud, gunakan `DB_SSLMODE=verify-full` serta `DB_SSLROOTCERT=system` bila runtime memakai libpq 17+; bila tidak, isi `DB_SSLROOTCERT` dengan CA bundle dari provider. Jangan mematikan verifikasi sertifikat.
 - Start command: `php -S 0.0.0.0:$PORT -t public` (gunakan `$PORT` persis seperti yang diberikan platform). Built-in server PHP hanya single-threaded — memadai untuk traffic ringan; untuk produksi dengan traffic tinggi gunakan PHP-FPM + Nginx (atau Dockerfile yang tersedia).
 - Health check path: `/health.php` (selalu mengembalikan `200` JSON tanpa bergantung pada DB).
 - **Penting**: filesystem PaaS umumnya ephemeral. Bukti struk dan cache di `storage/private/` akan hilang saat container restart — pasang volume persisten bila fitur upload bukti dipakai.
@@ -168,7 +168,7 @@ Aplikasi ringan tanpa `composer`, `node_modules`, atau build tools. Dockerfile d
 ### Checklist sebelum go-live
 
 1. `php tests/verify_static.php` lolos di lingkungan produksi.
-2. `.env` berisi `APP_NAME=CashFlash`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` dengan domain & skema yang benar, dan `DB_SSLMODE=require` untuk cloud DB.
+2. `.env` berisi `APP_NAME=CashFlash`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` dengan domain & skema yang benar, dan TLS DB dengan verifikasi sertifikat (`DB_SSLMODE=verify-full` + CA sistem atau CA bundle provider).
 3. `.env` tidak ikut ter-unggah/ter-commit (hanya `.env.example` di repository).
 4. Endpoint `https://domain-anda.com/health.php` mengembalikan `{"ok":true,...}`.
 5. `/api.php?action=auth.csrf` merespons JSON; `/app.php` mengalihkan ke `/index.php` saat belum login.
