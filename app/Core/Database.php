@@ -49,6 +49,10 @@ final class Database
                     break;
                 }
             }
+            // libpq otherwise falls back to ~/.postgresql/root.crt, which is absent on many PaaS runtimes.
+            if ($sslRootCert === '' && $sslMode === 'verify-full') {
+                $sslRootCert = 'system';
+            }
         }
 
         $dsn = sprintf(

@@ -43,7 +43,7 @@ final class OAuthResponder
                 : $e->getMessage(),
         ];
         if ($status === 500) {
-            error_log('OAuth error: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            error_log(sprintf('OAuth error at %s:%d: %s', $e->getFile(), $e->getLine(), $e->getMessage()));
         }
         Responder::json($payload, $status, $headers);
     }

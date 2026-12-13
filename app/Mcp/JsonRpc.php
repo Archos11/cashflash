@@ -175,7 +175,7 @@ final class JsonRpc
         } catch (McpHttpException $e) {
             return ['status' => $e->status, 'headers' => $headers + $e->headers, 'body' => $e->payload];
         } catch (Throwable $e) {
-            error_log('MCP uncaught: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            error_log(sprintf('MCP uncaught at %s:%d: %s', $e->getFile(), $e->getLine(), $e->getMessage()));
             return $this->error($id ?? null, self::INTERNAL_ERROR, 'Internal error.', 500, $headers);
         }
     }

@@ -112,8 +112,8 @@ $router->registerMap([
 try {
     $router->dispatch($action, $request, $config);
 } catch (Throwable $e) {
-    // Detail error selalu masuk log; klien hanya melihat pesan umum di produksi.
-    error_log('API uncaught: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+    // PHP stack trace includes method arguments, which can contain passwords.
+    error_log(sprintf('API uncaught at %s:%d: %s', $e->getFile(), $e->getLine(), $e->getMessage()));
     if ($e instanceof InvalidArgumentException) {
         Response::fail(!empty($config['debug']) ? $e->getMessage() : 'Permintaan tidak valid.', 422);
     }
