@@ -1,0 +1,72 @@
+services:
+  app:
+    build: .
+    image: cashflash-app:local
+    container_name: cashflash-app
+    restart: unless-stopped
+    # APP_PORT = port di HOST; di dalam container Apache mendengarkan port 3000.
+    ports:
+      - "${APP_PORT:-8000}:3000"
+    environment:
+      APP_NAME: CashFlash
+      APP_ENV: ${APP_ENV:-local}
+      # Default aman; nyalakan APP_DEBUG=true lewat .env untuk development.
+      APP_DEBUG: ${APP_DEBUG:-false}
+      # Sesuaikan APP_URL bila mengubah APP_PORT atau memakai domain sendiri.
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Jakarta}
+      SESSION_NAME: ${SESSION_NAME:-cashflash_session}
+      # Service database lokal; menimpa nilai DB_HOST dari .env (mis. Neon).
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-cashflash}
+      DB_USER: ${POSTGRES_USER:-cashflash}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-cashflash_local}
+      DB_SSLMODE: disable
+      UPLOAD_MAX_BYTES: 5242880
+      MCP_ENABLED: ${MCP_ENABLED:-true}
+      MCP_BASE_URL: ${MCP_BASE_URL:-http://localhost:8000/mcp.php}
+      MCP_ISSUER_URL: ${MCP_ISSUER_URL:-http://localhost:8000}
+      MCP_ACCESS_TOKEN_TTL: ${MCP_ACCESS_TOKEN_TTL:-3600}
+      MCP_REFRESH_TOKEN_TTL: ${MCP_REFRESH_TOKEN_TTL:-2592000}
+      MCP_DCR_ENABLED: ${MCP_DCR_ENABLED:-true}
+      MCP_CIMD_ENABLED: ${MCP_CIMD_ENABLED:-true}
+      MCP_PAT_ENABLED: ${MCP_PAT_ENABLED:-true}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
+    volumes:
+      # Development: perubahan kode langsung terlihat tanpa rebuild.
+      - .:/var/www/html
+      # Volume bernama menimpa bind mount pada folder privat sehingga
+      # kepemilikan www-data dari image tetap dipakai (upload & cache tidak gagal).
+      - storage-private:/var/www/html/storage/private
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:3000/health.php"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  db:
+    image: postgres:16-alpine
+    container_name: cashflash-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cashflash}
+      POSTGRES_USER: ${POSTGRES_USER:-cashflash}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cashflash_local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Skema dijalankan otomatis hanya saat volume database pertama dibuat.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  storage-private:

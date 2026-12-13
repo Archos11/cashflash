@@ -1,0 +1,25 @@
+# ============================================================
+# CashFlash — Konfigurasi web root publik (Apache)
+# Aplikasi memakai routing query-string (index.php / app.php / api.php),
+# sehingga tidak diperlukan rewrite catch-all yang menyembunyikan 404 aset.
+# ============================================================
+
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # URL bersih untuk MCP, OAuth, dan metadata discovery.
+    RewriteRule ^mcp$ mcp.php [L,NC]
+    RewriteRule ^mcp-tokens$ mcp-tokens.php [L,NC]
+    RewriteRule ^oauth/(authorize|token|register|revoke|metadata)$ oauth/$1.php [L,NC]
+    RewriteRule ^\.well-known/oauth-authorization-server$ oauth/metadata.php [L,NC]
+    RewriteRule ^\.well-known/oauth-protected-resource(?:/.*)?$ oauth/metadata.php [L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>

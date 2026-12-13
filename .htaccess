@@ -1,0 +1,49 @@
+# CashFlash — Proteksi root proyek (untuk shared hosting / cPanel)
+# Berlaku ketika seluruh folder proyek berada di dalam document root.
+# Jika DocumentRoot sudah diarahkan ke folder public/, file ini diabaikan.
+
+Options -Indexes
+DirectoryIndex index.php
+
+# 1. Tutup akses langsung ke berkas sensitif
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.env">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^(Dockerfile|docker-compose\.yml|\.gitignore|\.dockerignore)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# 2. Tutup akses langsung ke folder internal aplikasi
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Endpoint MCP & discovery OAuth 2.1 (URL bersih untuk ChatGPT/Claude.ai)
+    RewriteRule ^mcp$ public/mcp.php [L,NC]
+    RewriteRule ^mcp-tokens$ public/mcp-tokens.php [L,NC]
+    RewriteRule ^oauth/(authorize|token|register|revoke|metadata)$ public/oauth/$1.php [L,NC]
+    RewriteRule ^\.well-known/oauth-authorization-server$ public/oauth/metadata.php [L,NC]
+    RewriteRule ^\.well-known/oauth-protected-resource(?:/.*)?$ public/oauth/metadata.php [L,NC]
+
+    # Kecuali .well-known/ untuk verifikasi domain & sertifikat (ACME)
+    RewriteRule ^\.well-known/ - [L,NC]
+
+    # Semua yang diawali titik (.env, .git, ...)
+    RewriteRule ^\. - [F,L,NC]
+
+    # Kode sumber, konfigurasi, database, penyimpanan privat, & tes
+    RewriteRule ^(?:app|bin|config|database|storage|tests)(?:/|$) - [F,L,NC]
+
+    # Berkas infra/proyek
+    RewriteRule ^(?:Dockerfile|docker-compose\.yml|README\.md)$ - [F,L,NC]
+</IfModule>
+
+# 3. Header keamanan dasar
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS hanya dikirim pada koneksi HTTPS (htaccess tidak bisa mendeteksi skema proxy).
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>

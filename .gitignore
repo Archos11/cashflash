@@ -1,0 +1,27 @@
+# File yang tidak boleh masuk repository / tidak perlu di-deploy
+
+# Rahasia & konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Data runtime (dibuat otomatis oleh aplikasi)
+storage/private/cache/**/*.json
+storage/private/evidence/*
+!storage/private/cache/.gitkeep
+!storage/private/cache/crypto/.gitkeep
+!storage/private/cache/yahoo/.gitkeep
+!storage/private/evidence/.gitkeep
+
+# Token OAuth/PAT hasil bridge MCP — jangan pernah masuk repository
+storage/private/mcp/
+
+# Log
+*.log
+
+# Editor & sistem operasi
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

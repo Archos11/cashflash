@@ -1,0 +1,1134 @@
+/*
+  CashFlash — Lapisan Responsif Mobile
+  Dimuat PALING AKHIR setelah app.css, finance-theme.css, cashflash-theme.css,
+  layout.css, dan news.css. Seluruh aturan berada di dalam media query agar
+  tampilan desktop tetap identik. File tema lama sengaja tidak diubah supaya
+  tidak mengganggu fitur dan visual yang sudah ada.
+*/
+
+/* ---------- Dasar sentuh, drawer & area aman ---------- */
+@media (max-width: 1040px) {
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .table-wrap,
+  .crypto-tickers-bar,
+  .ai-context-chips {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .app-sidebar {
+    width: min(86vw, 300px) !important;
+    min-width: 0 !important;
+    max-width: min(86vw, 300px) !important;
+    flex-basis: auto !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar-backdrop.show {
+    overscroll-behavior: contain;
+  }
+
+  html.drawer-open,
+  html.drawer-open body {
+    overflow: hidden;
+  }
+}
+
+/* ---------- Login / daftar: hanya form di layar kecil ---------- */
+@media (max-width: 900px) {
+  .auth-bg-video {
+    display: none !important;
+  }
+
+  .auth-body {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    justify-content: flex-start !important;
+  }
+
+  .auth-header-bar {
+    max-width: 440px;
+    padding: calc(16px + env(safe-area-inset-top)) 20px 0 !important;
+  }
+
+  .auth-layout {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    width: min(100%, 440px);
+    min-height: 0;
+    padding: 26px 16px 12px !important;
+    gap: 0 !important;
+    transform: none !important;
+  }
+
+  .auth-story,
+  .auth-hero-features,
+  .auth-hero-media {
+    display: none !important;
+  }
+
+  .auth-panel {
+    width: 100%;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+  }
+
+  .auth-card {
+    width: 100% !important;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 26px 20px 22px !important;
+    border-radius: 20px !important;
+  }
+
+  .auth-card-logo {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 10px;
+  }
+
+  .auth-card h2 {
+    font-size: 20px !important;
+  }
+
+  .auth-subtitle {
+    font-size: 12.5px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .auth-input-group {
+    margin-bottom: 12px;
+  }
+
+  .auth-input-group .form-control,
+  .auth-input-group .form-select {
+    height: 48px;
+    /* 16px mencegah Safari iOS zoom otomatis saat input difokuskan */
+    font-size: 16px !important;
+  }
+
+  .auth-card .btn-brand,
+  .auth-btn-submit {
+    height: 48px;
+    font-size: 15px !important;
+  }
+
+  /* Kembalikan focus ring yang ditimpa outline:none di layout.css */
+  .auth-input-group .form-control:focus-visible,
+  .auth-input-group .form-select:focus-visible {
+    outline: 2px solid #2f855a !important;
+    outline-offset: 2px !important;
+  }
+
+  .auth-footer-bar {
+    display: block !important;
+    max-width: 440px;
+    margin-top: auto;
+    padding: 16px 20px calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .auth-footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+/* Landscape pendek pada tablet: form tetap dapat di-scroll */
+@media (min-width: 901px) and (max-height: 620px) {
+  .auth-body {
+    height: auto !important;
+    overflow-y: auto !important;
+  }
+
+  .auth-layout {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 560px) {
+  .auth-header-bar {
+    padding-top: calc(8px + env(safe-area-inset-top)) !important;
+  }
+
+  .auth-layout {
+    padding-top: 12px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .auth-card {
+    padding: 16px 18px !important;
+  }
+
+  .auth-card-logo {
+    display: none;
+  }
+
+  .auth-card h2 {
+    font-size: 18px !important;
+  }
+
+  .auth-subtitle {
+    margin-bottom: 12px !important;
+  }
+
+  .auth-input-group {
+    margin-bottom: 8px;
+  }
+
+  .auth-card .btn-brand,
+  .auth-btn-submit {
+    margin-top: 8px !important;
+  }
+}
+
+/* ---------- Konten dashboard ---------- */
+@media (max-width: 768px) {
+  .chart-frame-mobile {
+    height: 210px !important;
+  }
+
+  .spending-donut-box {
+    width: 150px;
+    height: 150px;
+  }
+
+  .news-card-title,
+  .list-item-copy strong,
+  .primary-cell {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-topbar {
+    min-height: 58px !important;
+    gap: 8px !important;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px !important;
+  }
+
+  .topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px !important;
+  }
+
+  .topbar-greeting-wrap {
+    min-width: 0;
+  }
+
+  .topbar-greeting-text {
+    max-width: 44vw;
+    font-size: 14px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right {
+    flex: 0 0 auto;
+    gap: 6px !important;
+  }
+
+  .lang-switch-btn {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .app-topbar .icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .today-label {
+    display: none !important;
+  }
+
+  .app-content {
+    padding: 16px 12px calc(32px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .page-intro h2 {
+    font-size: 22px !important;
+  }
+
+  .panel,
+  .content-card {
+    padding: 14px !important;
+  }
+
+  .id-card-kode-kotak {
+    padding: 12px !important;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .id-card-kode-teks {
+    font-size: 16px !important;
+    letter-spacing: 2px !important;
+  }
+
+  .kartu-nama {
+    max-width: 100%;
+  }
+
+  .kartu-atm {
+    padding: 16px !important;
+    min-height: 150px;
+  }
+
+  #app-modal .modal-dialog,
+  #modal-forgot .modal-dialog {
+    margin: 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  #app-modal .modal-dialog-centered,
+  #modal-forgot .modal-dialog-centered {
+    min-height: 0 !important;
+  }
+
+  #app-modal .modal-content,
+  #modal-forgot .modal-content {
+    max-height: calc(100dvh - 20px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-modal .modal-body,
+  #app-modal .ai-modal-body,
+  #modal-forgot .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ai-fab-container {
+    right: calc(14px + env(safe-area-inset-right)) !important;
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .toast-stack {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Ganti transition:all dengan daftar properti eksplisit */
+  .nav-link-app,
+  .lang-switch-btn,
+  .app-topbar .icon-btn,
+  .auth-input-group .form-control,
+  .news-filter-btn {
+    transition-property: background-color, border-color, color, box-shadow, transform;
+  }
+}
+
+@media (max-width: 600px) and (pointer: coarse) {
+  .action-icon,
+  .kartu-btn,
+  .password-toggle,
+  .auth-social-icon,
+  .icon-btn,
+  .nav-chevron-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+  .btn-primary-soft,
+  .btn-outline-soft,
+  .btn-brand,
+  .auth-btn-submit {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar-greeting-wrap .avatar-small {
+    display: none;
+  }
+
+  .topbar-greeting-text {
+    max-width: 40vw;
+  }
+
+  .lang-switch-btn {
+    padding: 0 5px;
+  }
+
+  .auth-header-bar .cashflash-brand strong {
+    font-size: 18px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-bg-video {
+    display: none !important;
+  }
+
+  .live-pulse-dot,
+  .recording-dot,
+  .kilau-emas,
+  .ai-fab-pulse,
+  .news-skeleton-line {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   TAMPILAN MOBILE TERSTRUKTUR — mengikuti referensi dashb.png
+   Kartu diberi gutter konsisten, grid ringkas dua kolom, navigasi bawah,
+   dan tabel data diubah menjadi daftar kartu yang enak dibaca.
+   ========================================================================== */
+
+/* Elemen khusus mobile tidak boleh muncul di layar besar */
+.mobile-bottom-nav,
+.kf-mobile-hero,
+.kf-card-list {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --kf-gutter: 14px;
+  }
+
+  .app-body {
+    background-color: #f6faf2 !important;
+  }
+
+  .app-content {
+    padding: 14px var(--kf-gutter) calc(104px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .topbar-greeting-text {
+    display: none !important;
+  }
+
+  .topbar-left {
+    flex: 0 0 auto !important;
+  }
+
+  .page-intro {
+    margin: 0 0 14px !important;
+    align-items: flex-start !important;
+  }
+
+  .page-intro h2 {
+    font-size: 22px !important;
+    letter-spacing: -.7px !important;
+  }
+
+  .page-intro p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Sembunyikan blok desktop yang diganti versi mobile */
+  .kf-desktop-only {
+    display: none !important;
+  }
+
+  /* ---------- Hero saldo ---------- */
+  .kf-mobile-hero {
+    display: block !important;
+    margin: 0 0 14px;
+  }
+
+  .kf-mobile-hello {
+    color: var(--kf-ink);
+    font: 800 22px/1.2 'Manrope', sans-serif;
+    letter-spacing: -.7px;
+  }
+
+  .kf-mobile-sub {
+    display: block;
+    margin-top: 5px;
+    color: var(--kf-muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .kf-balance-card {
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #bcf584 0%, #a8ef67 55%, #93e257 100%);
+    box-shadow: 0 14px 28px -12px rgba(92, 155, 51, .6);
+    color: #173719;
+  }
+
+  .kf-balance-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .kf-balance-label {
+    color: #2c5627;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .kf-growth-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .72);
+    color: #1e4b22;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .kf-growth-pill.down {
+    color: #a33b30;
+  }
+
+  .kf-balance-value {
+    margin-top: 10px;
+    font: 800 clamp(25px, 8vw, 34px)/1.05 'Manrope', sans-serif;
+    letter-spacing: -1.2px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kf-balance-caption {
+    margin-top: 6px;
+    color: #39712f;
+    font-size: 11px;
+  }
+
+  .kf-balance-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .kf-balance-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 9px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .kf-balance-btn.primary {
+    background: #1f5c3b;
+    color: #fff;
+  }
+
+  .kf-balance-btn.ghost {
+    border: 1px solid #7cc247;
+    background: #fff;
+    color: #1f5c3b;
+  }
+
+  /* ---------- Grid & kartu ---------- */
+  .stat-grid,
+  .crypto-hero-grid,
+  .news-stat-grid,
+  .grid-kartu-atm {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .grid-main-side,
+  .grid-equal,
+  .kf-dashboard-lower {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .kf-dashboard-lower {
+    display: grid;
+    margin-bottom: 12px;
+  }
+
+  .stat-card,
+  .crypto-hero-card {
+    min-height: 112px !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .stat-value,
+  .crypto-hero-val {
+    font-size: 18px !important;
+    letter-spacing: -.6px !important;
+  }
+
+  .stat-head,
+  .crypto-hero-head {
+    font-size: 10px !important;
+  }
+
+  .stat-note,
+  .crypto-hero-sub {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+
+  .stat-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .panel,
+  .content-card {
+    margin-bottom: 12px;
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .panel-head,
+  .content-card-head {
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .panel-head > div,
+  .content-card-head > div {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+
+  .panel-title,
+  .content-card h3 {
+    font-size: 15px !important;
+  }
+
+  .panel-subtitle,
+  .content-card-head p {
+    font-size: 11px !important;
+  }
+
+  .panel-action {
+    font-size: 12px !important;
+  }
+
+  .content-card-head .btn-outline-soft {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  /* ---------- Kartu pengeluaran: donut + legenda berdampingan ---------- */
+  .kf-spending-panel .status-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eef5e8;
+    color: #3b6b3b;
+    font-size: 10px;
+  }
+
+  .spending-donut-container {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 0 !important;
+  }
+
+  .spending-donut-box {
+    flex: 0 0 132px;
+    width: 132px !important;
+    height: 132px !important;
+  }
+
+  .spending-donut-center {
+    padding: 6px !important;
+  }
+
+  .spending-donut-center strong {
+    font-size: 12px !important;
+    max-width: 100px !important;
+  }
+
+  .spending-donut-legend {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    gap: 7px !important;
+  }
+
+  .spending-legend-item {
+    gap: 5px !important;
+    padding: 6px 8px !important;
+    font-size: 10px !important;
+  }
+
+  .legend-cat-val {
+    font-size: 10px !important;
+    text-align: right;
+  }
+
+  .legend-cat-val small {
+    font-size: 9px !important;
+  }
+
+  /* ---------- Form & filter ---------- */
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .form-field.full {
+    grid-column: auto !important;
+  }
+
+  .form-label {
+    margin-bottom: 6px;
+    font-size: 12px !important;
+  }
+
+  .form-control,
+  .form-select,
+  textarea.form-control {
+    min-height: 46px !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+  }
+
+  .form-actions {
+    display: grid;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .filter-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .filter-row .form-control,
+  .filter-row .form-select {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .filter-row > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- Daftar kartu pengganti tabel ---------- */
+  .kf-card-list {
+    display: grid !important;
+    gap: 10px;
+  }
+
+  .kf-table-desktop {
+    display: none !important;
+  }
+
+  .table-wrap:not(.kf-table-desktop) {
+    margin-bottom: 12px;
+    scrollbar-color: #b9c7b3 transparent;
+    scrollbar-width: thin;
+  }
+
+  .kf-tx-card {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid #eef1eb;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .kf-tx-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: #eff6e9;
+    color: #2f6b39;
+    font-size: 15px;
+  }
+
+  .kf-tx-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .kf-tx-copy strong,
+  .kf-tx-copy span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .kf-tx-copy strong {
+    color: var(--kf-ink);
+    font-size: 12.5px;
+  }
+
+  .kf-tx-copy span {
+    color: var(--kf-muted);
+    font-size: 10.5px;
+  }
+
+  .kf-tx-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .kf-tx-right strong {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .kf-tx-right > span {
+    color: var(--kf-muted);
+    font-size: 10px;
+  }
+
+  .kf-tx-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .kf-tx-actions .action-icon {
+    min-width: 28px;
+    min-height: 28px;
+  }
+
+  .kf-kv-card {
+    padding: 14px;
+    border: 1px solid #eef1eb;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .kf-kv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kf-kv-name {
+    display: block;
+    margin-top: 10px;
+    color: var(--kf-ink);
+    font-size: 14px;
+  }
+
+  .kf-kv-note {
+    display: block;
+    margin-top: 3px;
+    color: var(--kf-muted);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .kf-kv-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e7ece4;
+  }
+
+  .kf-kv-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .kf-kv-amount small {
+    color: var(--kf-muted);
+    font-size: 10px;
+  }
+
+  .kf-kv-amount strong {
+    color: var(--kf-ink);
+    font-size: 15px;
+  }
+
+  .kf-kv-bottom .btn-outline-soft {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  /* ---------- Kartu portofolio & riwayat investasi ---------- */
+  .kf-invest-card {
+    padding: 14px;
+    border: 1px solid #eef1eb;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .kf-invest-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .kf-invest-title {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .kf-invest-title strong,
+  .kf-invest-title span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .kf-invest-title strong {
+    color: var(--kf-ink);
+    font-size: 13px;
+  }
+
+  .kf-invest-title span {
+    color: var(--kf-muted);
+    font-size: 10px;
+  }
+
+  .kf-invest-head .badge-trade-buy,
+  .kf-invest-head .badge-trade-sell {
+    padding: 4px 7px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .kf-invest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e7ece4;
+  }
+
+  .kf-invest-grid > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .kf-invest-grid small {
+    color: var(--kf-muted);
+    font-size: 10px;
+  }
+
+  .kf-invest-grid strong {
+    color: var(--kf-ink);
+    font-size: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .kf-invest-pnl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .kf-invest-pnl small {
+    color: var(--kf-muted);
+    font-size: 10px;
+  }
+
+  .kf-invest-pnl span {
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .kf-invest-note {
+    margin-top: 10px;
+    color: var(--kf-muted);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  /* ---------- Kartu ATM & daftar akun ---------- */
+  .kartu-atm {
+    min-height: 150px !important;
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .kartu-chip {
+    width: 30px;
+    height: 22px;
+  }
+
+  .kartu-jenis {
+    font-size: 8px !important;
+    letter-spacing: .5px !important;
+  }
+
+  .kartu-saldo-label {
+    font-size: 9px !important;
+  }
+
+  .kartu-saldo-angka {
+    font-size: 17px !important;
+  }
+
+  .kartu-nomor {
+    margin: 7px 0 2px !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .kartu-atm small {
+    font-size: 9px !important;
+  }
+
+  .kartu-bawah {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px !important;
+  }
+
+  .kartu-nama {
+    max-width: 100%;
+    font-size: 11px !important;
+  }
+
+  .kartu-aksi {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  /* ---------- Navigasi bawah ---------- */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    position: fixed;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 1030;
+    padding: 7px 6px;
+    border: 1px solid rgba(220, 230, 214, .9);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 12px 30px -10px rgba(30, 60, 30, .25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 50px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    color: #8a978b;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .bottom-nav-item i {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .bottom-nav-item.active {
+    background: rgba(168, 239, 103, .24);
+    color: #1f5c3b;
+  }
+
+  .bottom-nav-item:focus-visible {
+    outline: 2px solid #1f5c3b;
+    outline-offset: 2px;
+  }
+
+  .toast-stack {
+    bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .ai-fab-container {
+    bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .kf-balance-actions {
+    gap: 7px;
+  }
+
+  .kf-balance-btn {
+    font-size: 11px;
+  }
+
+  .spending-donut-box {
+    flex-basis: 112px;
+    width: 112px !important;
+    height: 112px !important;
+  }
+
+  .spending-donut-center strong {
+    font-size: 10px !important;
+  }
+}

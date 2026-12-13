@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <defs>
+    <!-- Banknote Guilloche Wave Filter & Defs -->
+    <linearGradient id="finGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18361b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#49714e" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fine Security Grid Background -->
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="0.75" fill="#1b381e" opacity="0.15"/>
+  </pattern>
+  <rect width="260" height="260" fill="url(#dotGrid)"/>
+
+  <!-- Banknote Guilloche Security Waves -->
+  <g fill="none" stroke="#1d3d21" stroke-width="0.8" opacity="0.18">
+    <path d="M-10,30 C30,10 70,50 110,30 C150,10 190,50 230,30 C250,20 270,30 280,35"/>
+    <path d="M-10,36 C30,16 70,56 110,36 C150,16 190,56 230,36 C250,26 270,36 280,41"/>
+    <path d="M-10,42 C30,22 70,62 110,42 C150,22 190,62 230,42 C250,32 270,42 280,47"/>
+    
+    <path d="M-10,160 C30,140 70,180 110,160 C150,140 190,180 230,160 C250,150 270,160 280,165"/>
+    <path d="M-10,166 C30,146 70,186 110,166 C150,146 190,186 230,166 C250,156 270,166 280,171"/>
+    <path d="M-10,172 C30,152 70,192 110,172 C150,152 190,192 230,172 C250,162 270,172 280,177"/>
+  </g>
+
+  <!-- Banknote Rosette / Currency Seal (Top Right) -->
+  <g transform="translate(195, 80)" fill="none" stroke="#1c3e20" stroke-width="0.75" opacity="0.2">
+    <circle cx="0" cy="0" r="28"/>
+    <circle cx="0" cy="0" r="22" stroke-dasharray="2,2"/>
+    <circle cx="0" cy="0" r="14"/>
+    <!-- Rosette Petals -->
+    <path d="M0,-28 L0,28 M-28,0 L28,0 M-20,-20 L20,20 M-20,20 L20,-20"/>
+    <circle cx="0" cy="0" r="4" fill="#1c3e20" opacity="0.3"/>
+  </g>
+
+  <!-- Currency Monogram 'Rp' & Emblem (Bottom Left) -->
+  <g transform="translate(48, 100)" opacity="0.22">
+    <!-- Shield / Badge Frame -->
+    <path d="M0,-22 C14,-22 24,-14 24,0 C24,18 0,28 0,28 C0,28 -24,18 -24,0 C-24,-14 -14,-22 0,-22 Z" 
+          fill="none" stroke="#1d3d21" stroke-width="0.9"/>
+    <path d="M0,-18 C10,-18 18,-11 18,0 C18,14 0,22 0,22 C0,22 -18,14 -18,0 C-18,-11 -10,-18 0,-18 Z" 
+          fill="none" stroke="#1d3d21" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <!-- Rp Text -->
+    <text x="0" y="5" font-family="'Manrope', 'DM Sans', sans-serif" font-size="12" font-weight="800" 
+          fill="#1d3d21" text-anchor="middle" letter-spacing="-0.5">Rp</text>
+  </g>
+
+  <!-- Financial Candlestick / Growth Trend Motif (Center) -->
+  <g transform="translate(130, 215)" opacity="0.18">
+    <!-- Trend upward arrow -->
+    <path d="M-30,12 L-10,0 L10,6 L32,-14" fill="none" stroke="#1e4624" stroke-width="1.2" stroke-linecap="round"/>
+    <polyline points="24,-14 32,-14 32,-6" fill="none" stroke="#1e4624" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Mini Candlesticks -->
+    <!-- Candle 1 -->
+    <line x1="-22" y1="18" x2="-22" y2="4" stroke="#1e4624" stroke-width="0.8"/>
+    <rect x="-25" y="8" width="6" height="7" rx="1" fill="#1e4624"/>
+    <!-- Candle 2 -->
+    <line x1="-4" y1="12" x2="-4" y2="-4" stroke="#1e4624" stroke-width="0.8"/>
+    <rect x="-7" y="0" width="6" height="8" rx="1" fill="#1e4624"/>
+    <!-- Candle 3 -->
+    <line x1="16" y1="2" x2="16" y2="-18" stroke="#1e4624" stroke-width="0.8"/>
+    <rect x="13" y="-12" width="6" height="10" rx="1" fill="#1e4624"/>
+  </g>
+
+  <!-- Security Micro Sparkles & Stars -->
+  <g fill="#1f4424" opacity="0.22">
+    <!-- Four-point financial star 1 -->
+    <path d="M50,225 Q50,232 57,232 Q50,232 50,239 Q50,232 43,232 Q50,232 50,225 Z"/>
+    <!-- Four-point star 2 -->
+    <path d="M220,20 Q220,26 226,26 Q220,26 220,32 Q220,26 214,26 Q220,26 220,20 Z"/>
+    <!-- Diamond Seal -->
+    <polygon points="120,70 125,75 120,80 115,75" stroke="#1f4424" stroke-width="0.6" fill="none"/>
+  </g>
+
+  <!-- Corner Geometrics for Seamless Edge Matching -->
+  <g fill="none" stroke="#1e4022" stroke-width="0.6" opacity="0.15">
+    <circle cx="0" cy="0" r="18"/>
+    <circle cx="260" cy="0" r="18"/>
+    <circle cx="0" cy="260" r="18"/>
+    <circle cx="260" cy="260" r="18"/>
+  </g>
+</svg>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" width="500" height="370" fill="none">
+  <defs>
+    <!-- Background Card Gradient -->
+    <linearGradient id="card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fcf5"/>
+    </linearGradient>
+    
+    <!-- Coin 3D Front Face Gradient -->
+    <linearGradient id="coin-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd848"/>
+      <stop offset="45%" stop-color="#5eb82f"/>
+      <stop offset="100%" stop-color="#3d8e1a"/>
+    </linearGradient>
+
+    <!-- Coin 3D Bevel Rim -->
+    <linearGradient id="coin-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99e86a"/>
+      <stop offset="100%" stop-color="#4aa322"/>
+    </linearGradient>
+
+    <!-- Coin 3D Edge/Cylinder Gradient -->
+    <linearGradient id="coin-edge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4aa122"/>
+      <stop offset="100%" stop-color="#245a0e"/>
+    </linearGradient>
+
+    <!-- Line Chart Area Fill Gradient -->
+    <linearGradient id="chart-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5eb82f" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#5eb82f" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Soft Drop Shadows -->
+    <filter id="soft-card-shadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#1e3e18" flood-opacity="0.09"/>
+    </filter>
+    <filter id="coin-shadow" x="-25%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="-2" dy="20" stdDeviation="22" flood-color="#1b4514" flood-opacity="0.28"/>
+    </filter>
+    <filter id="badge-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2d8510" flood-opacity="0.14"/>
+    </filter>
+    <filter id="pill-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173512" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Organic Rings/Glow in Background -->
+  <circle cx="220" cy="220" r="170" fill="#a8ef67" opacity="0.12"/>
+  <ellipse cx="270" cy="240" rx="200" ry="110" fill="#c3f58a" opacity="0.09"/>
+  <path d="M40 280 C120 330 320 340 450 260 C390 230 330 280 200 270 C120 260 70 290 40 280 Z" fill="#84e03d" opacity="0.09"/>
+
+  <!-- Backing Financial Dashboard Card (White Window) -->
+  <g filter="url(#soft-card-shadow)">
+    <rect x="75" y="65" width="335" height="205" rx="24" fill="url(#card-bg)" stroke="#e4ede0" stroke-width="1.5"/>
+    
+    <!-- Window controls (3 subtle dots) -->
+    <circle cx="102" cy="88" r="4.5" fill="#cbd5c6"/>
+    <circle cx="117" cy="88" r="4.5" fill="#cbd5c6"/>
+    <circle cx="132" cy="88" r="4.5" fill="#cbd5c6"/>
+
+    <!-- Micro Tech Brand on Card Top-Center -->
+    <rect x="195" y="80" width="85" height="18" rx="9" fill="#edf6ea"/>
+    <text x="237" y="93" font-family="'Manrope', sans-serif" font-size="8.5" font-weight="700" fill="#367e23" text-anchor="middle" letter-spacing="0.5">CASHFLASH</text>
+
+    <!-- Subtle Chart Grid Lines -->
+    <line x1="100" y1="130" x2="380" y2="130" stroke="#edf3eb" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="100" y1="170" x2="380" y2="170" stroke="#edf3eb" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="100" y1="210" x2="380" y2="210" stroke="#edf3eb" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- Candlestick Bars (Sophisticated Financial Trading & Stocks Motif) -->
+    <!-- Candle 1 -->
+    <line x1="135" y1="175" x2="135" y2="215" stroke="#a4db95" stroke-width="1.5"/>
+    <rect x="131" y="185" width="8" height="22" rx="2" fill="#82cb70" opacity="0.6"/>
+    <!-- Candle 2 -->
+    <line x1="205" y1="150" x2="205" y2="195" stroke="#89d077" stroke-width="1.5"/>
+    <rect x="201" y="158" width="8" height="26" rx="2" fill="#6bbe54" opacity="0.7"/>
+    <!-- Candle 3 -->
+    <line x1="275" y1="130" x2="275" y2="175" stroke="#71c35b" stroke-width="1.5"/>
+    <rect x="271" y="136" width="8" height="28" rx="2" fill="#58b23f" opacity="0.75"/>
+    <!-- Candle 4 -->
+    <line x1="345" y1="95" x2="345" y2="145" stroke="#5cb742" stroke-width="1.5"/>
+    <rect x="341" y="105" width="8" height="30" rx="2" fill="#4ea934" opacity="0.8"/>
+
+    <!-- Chart Gradient Area Under Line -->
+    <path d="M102 210 Q145 205 175 183 T245 163 T315 123 T365 98 L365 228 L102 228 Z" fill="url(#chart-area)"/>
+
+    <!-- Rising Growth Line -->
+    <path d="M102 210 Q145 205 175 183 T245 163 T315 123 T365 98" fill="none" stroke="#5eb82f" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Chart Data Node Dots -->
+    <circle cx="175" cy="183" r="5" fill="#ffffff" stroke="#5eb82f" stroke-width="2.5"/>
+    <circle cx="245" cy="163" r="5" fill="#ffffff" stroke="#5eb82f" stroke-width="2.5"/>
+    <circle cx="315" cy="123" r="5" fill="#ffffff" stroke="#5eb82f" stroke-width="2.5"/>
+    <circle cx="365" cy="98" r="6" fill="#5eb82f" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Floating +12.5% Growth Pill Badge (Top Right) -->
+  <g filter="url(#badge-shadow)">
+    <rect x="345" y="46" width="96" height="34" rx="17" fill="#f0fbf0" stroke="#bfe8b0" stroke-width="1.5"/>
+    <!-- Up-Right Arrow -->
+    <path d="M358 66 L369 55 M362 55 L369 55 L369 62" stroke="#2da41a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="376" y="68" font-family="'Manrope', sans-serif" font-size="14" font-weight="800" fill="#207a11">+12.5%</text>
+  </g>
+
+  <!-- Stacked Small Coins (Right underneath chart) -->
+  <g filter="url(#soft-card-shadow)">
+    <!-- Coin 1 (Bottom) -->
+    <ellipse cx="328" cy="282" rx="42" ry="13" fill="url(#coin-edge)"/>
+    <ellipse cx="328" cy="278" rx="42" ry="13" fill="url(#coin-front)"/>
+    <ellipse cx="328" cy="278" rx="35" ry="10" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.35"/>
+
+    <!-- Coin 2 (Middle) -->
+    <ellipse cx="328" cy="267" rx="42" ry="13" fill="url(#coin-edge)"/>
+    <ellipse cx="328" cy="263" rx="42" ry="13" fill="url(#coin-front)"/>
+    <ellipse cx="328" cy="263" rx="35" ry="10" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.35"/>
+
+    <!-- Coin 3 (Top) -->
+    <ellipse cx="328" cy="252" rx="42" ry="13" fill="url(#coin-edge)"/>
+    <ellipse cx="328" cy="248" rx="42" ry="13" fill="url(#coin-front)"/>
+    <ellipse cx="328" cy="248" rx="35" ry="10" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.45"/>
+  </g>
+
+  <!-- Large 3D Front Coin with CashFlash 'CF' Logo -->
+  <g filter="url(#coin-shadow)">
+    <!-- 3D Coin Cylinder Edge / Depth -->
+    <ellipse cx="170" cy="274" rx="72" ry="50" fill="url(#coin-edge)"/>
+    <path d="M98 252 C98 279 130 302 170 302 C210 302 242 279 242 252 L242 266 C242 293 210 316 170 316 C130 316 98 293 98 266 Z" fill="url(#coin-edge)"/>
+
+    <!-- Outer Rim Highlight -->
+    <ellipse cx="170" cy="252" rx="72" ry="50" fill="url(#coin-rim)"/>
+    <!-- Face Inset -->
+    <ellipse cx="170" cy="252" rx="66" ry="46" fill="url(#coin-front)"/>
+    <!-- Subtle Inner Emboss Ring -->
+    <ellipse cx="170" cy="252" rx="56" ry="39" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+
+    <!-- 3D White Embossed 'CF' Mark -->
+    <text x="170" y="265" fill="#ffffff" font-family="'Manrope', sans-serif" font-size="42" font-weight="800" text-anchor="middle" filter="drop-shadow(0 2px 4px rgba(20, 60, 15, 0.25))">CF</text>
+  </g>
+
+  <!-- Floating Financial Transaction Notification Pill (Bottom Right) -->
+  <g filter="url(#pill-shadow)" transform="translate(245, 185)">
+    <rect width="180" height="42" rx="21" fill="#ffffff" stroke="#cde5c4" stroke-width="1.2"/>
+    <circle cx="22" cy="21" r="13" fill="#e9f7e5"/>
+    <!-- Mini Arrow Up-Right Green -->
+    <path d="M17 26 L26 17 M20 17 L26 17 L26 23" stroke="#2fa818" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="44" y="18" font-family="'Manrope', sans-serif" font-size="10" font-weight="600" fill="#61735d">Arus Kas Masuk</text>
+    <text x="44" y="32" font-family="'Manrope', sans-serif" font-size="12" font-weight="800" fill="#1b6311">+Rp 14.850.000</text>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <path d="M58 188 Q70 188 70 176 Q70 188 82 188 Q70 188 70 200 Q70 188 58 188 Z" fill="#62be2f" opacity="0.9"/>
+  <path d="M430 110 Q438 110 438 102 Q438 110 446 110 Q438 110 438 118 Q438 110 430 110 Z" fill="#75cf3e" opacity="0.75"/>
+
+  <!-- Ambient Wave Accent (Right) -->
+  <path d="M390 205 C440 185 480 235 460 285" fill="none" stroke="#84e03d" stroke-width="2" opacity="0.3" stroke-linecap="round"/>
+</svg>

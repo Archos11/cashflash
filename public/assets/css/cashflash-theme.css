@@ -1,0 +1,1031 @@
+/**
+ * CashFlash Premium Financial Theme
+ * Navy & Gold Palette, Financial Textures, Tabular Numbers & Proportional Crypto Dashboard
+ * Fungsi: Tema premium navy & emas untuk dashboard, chart kripto, dan komponen finansial.
+ * Designed for CashFlash by team three
+ */
+
+:root {
+  --kf-navy-950: #070d17;
+  --kf-navy-900: #0b1524;
+  --kf-navy-850: #101c2e;
+  --kf-navy-800: #14243b;
+  --kf-navy-700: #1c3252;
+  --kf-navy-600: #294670;
+  
+  --kf-gold-300: #fae29c;
+  --kf-gold-400: #f5d77f;
+  --kf-gold-500: #d4af37;
+  --kf-gold-600: #b38b1f;
+  --kf-gold-700: #876510;
+  --kf-gold-soft: #fcf8ec;
+  --kf-gold-border: rgba(212, 175, 55, 0.35);
+
+  --kf-emerald: #059669;
+  --kf-emerald-light: #ecfdf5;
+  --kf-emerald-border: #a7f3d0;
+  --kf-rose: #e11d48;
+  --kf-rose-light: #fff1f2;
+  --kf-rose-border: #fecdd3;
+
+  --kf-canvas: #f4f6fa;
+  --kf-surface: #ffffff;
+  --kf-border: #e2e8f0;
+  --kf-text-main: #0f172a;
+  --kf-text-muted: #64748b;
+  --kf-radius-lg: 16px;
+  --kf-radius-md: 12px;
+  --kf-radius-sm: 8px;
+}
+
+/* Tabular numbers for financial precision */
+.stat-value,
+.table td,
+.crypto-price,
+.live-price,
+.market-value,
+.live-pnl,
+.kartu-saldo-angka,
+.id-card-kode-teks,
+[data-num] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Touch & Focus Accessibility */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--kf-gold-500) !important;
+  outline-offset: 2px !important;
+}
+
+/* Rebranded Brand Lockup */
+.brand-lockup {
+  gap: 12px;
+}
+
+.brand-symbol {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--kf-gold-500) 0%, var(--kf-gold-600) 100%);
+  color: var(--kf-navy-950);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.brand-lockup span:nth-child(2) {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.brand-lockup small {
+  color: var(--kf-gold-400);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* Auth / Landing Page with Finance Hero */
+.auth-body {
+  background: var(--kf-navy-950);
+}
+
+.auth-story {
+  background:
+    linear-gradient(135deg, rgba(7, 13, 23, 0.94) 0%, rgba(16, 28, 46, 0.90) 50%, rgba(20, 36, 59, 0.88) 100%),
+    url("../img/login-hero-card.svg") center/cover no-repeat !important;
+  color: #f8fafc;
+  border-right: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.auth-story h1 em {
+  font-style: normal;
+  color: var(--kf-gold-400);
+  background: linear-gradient(135deg, #ffe599 0%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth-panel {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 64px) 24px !important;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(241, 245, 249, 0.97) 100%),
+    url("../img/finance-bg-pattern.svg") center/cover no-repeat;
+}
+
+.auth-card {
+  width: min(100%, 460px) !important;
+  padding: 44px 40px 36px !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 50px -10px rgba(11, 21, 36, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+}
+
+.auth-card .eyebrow {
+  display: inline-block;
+  color: var(--kf-gold-600);
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.auth-card h2 {
+  font-size: 32px;
+  letter-spacing: -0.9px;
+  font-weight: 800;
+  color: var(--kf-navy-950);
+  margin: 4px 0 8px;
+}
+
+.auth-subtitle {
+  color: var(--kf-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.auth-card .form-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--kf-navy-950);
+  margin-bottom: 7px;
+}
+
+.auth-card .form-control,
+.auth-card .form-select {
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 14px;
+  padding: 0 16px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+  border-color: #38a169 !important;
+  box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.18) !important;
+}
+
+.auth-card .btn-brand {
+  height: 48px;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #48bb78 0%, #2f855a 100%) !important;
+  border: 1px solid #38a169 !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(47, 133, 90, 0.35) !important;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-card .btn-brand:hover {
+  background: linear-gradient(135deg, #38a169 0%, #276749 100%) !important;
+  border-color: #2f855a !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(47, 133, 90, 0.45) !important;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  color: var(--kf-text-muted);
+}
+
+.auth-switch a {
+  color: var(--kf-navy-900);
+  font-weight: 700;
+}
+
+.auth-switch a:hover {
+  color: var(--kf-gold-600);
+}
+
+.auth-legal {
+  border-top: 1px solid rgba(212, 175, 55, 0.2) !important;
+  margin-top: 28px;
+  padding-top: 16px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.auth-mobile-brand strong {
+  font-weight: 800;
+  color: var(--kf-navy-900);
+  font-size: 18px;
+}
+
+/* App Shell with Fintech Canvas */
+.app-shell {
+  background-color: var(--kf-canvas);
+  background-image:
+    radial-gradient(circle at 5% 5%, rgba(212, 175, 55, 0.04) 0%, transparent 35%),
+    linear-gradient(180deg, rgba(244, 246, 250, 0.92) 0%, rgba(244, 246, 250, 0.97) 100%),
+    url("../img/finance-bg-pattern.svg");
+  background-size: auto, auto, 1100px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+/* Dark Navy Sidebar */
+.app-sidebar {
+  background: linear-gradient(180deg, var(--kf-navy-900) 0%, var(--kf-navy-950) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 4px 0 24px rgba(7, 13, 23, 0.25);
+  color: #e2e8f0;
+}
+
+.sidebar-brand {
+  padding: 16px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-brand span:nth-child(2) {
+  color: #ffffff;
+}
+
+.sidebar-label {
+  color: #7d8ea6;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  padding: 18px 18px 8px;
+}
+
+.nav-item {
+  color: #94a3b8;
+  font-weight: 500;
+  border-radius: var(--kf-radius-sm);
+  margin: 2px 10px;
+  padding: 9px 12px;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-item i {
+  color: #64748b;
+  font-size: 15px;
+  transition: color 0.15s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+}
+
+.nav-item:hover i {
+  color: var(--kf-gold-400);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.04) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border-left: 3px solid var(--kf-gold-500);
+}
+
+.nav-item.active i {
+  color: var(--kf-gold-400);
+}
+
+.sidebar-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 14px 12px;
+}
+
+.privacy-note {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+}
+
+.profile-mini {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+.profile-mini:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.profile-mini .avatar {
+  background: linear-gradient(135deg, var(--kf-gold-500) 0%, var(--kf-gold-600) 100%);
+  color: var(--kf-navy-950);
+  font-weight: 800;
+}
+
+/* Dark Navy & Gold Financial Topbar */
+.app-topbar {
+  background: linear-gradient(90deg, #0b1524 0%, #111f35 55%, #14243b 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+  box-shadow: 0 4px 20px rgba(7, 13, 23, 0.22) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.breadcrumb-label {
+  color: var(--kf-gold-400) !important;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  font-size: 9px;
+}
+
+#page-heading,
+.app-topbar h1 {
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.topbar-right {
+  color: #94a3b8 !important;
+}
+
+.today-label {
+  color: #94a3b8 !important;
+  font-weight: 500;
+}
+
+.topbar-divider {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.topbar-user {
+  color: #f1f5f9 !important;
+  font-weight: 600;
+}
+
+.topbar-user .avatar-small {
+  background: linear-gradient(135deg, var(--kf-gold-500) 0%, var(--kf-gold-600) 100%) !important;
+  color: var(--kf-navy-950) !important;
+  font-weight: 800;
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+}
+
+.app-topbar .icon-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.app-topbar .icon-btn:hover {
+  background: rgba(212, 175, 55, 0.2) !important;
+  border-color: var(--kf-gold-500) !important;
+  color: var(--kf-gold-300) !important;
+  transform: translateY(-1px);
+}
+
+/* General Panels & Cards */
+.panel,
+.content-card,
+.stat-card {
+  border: 1px solid var(--kf-border);
+  box-shadow: 0 4px 16px -2px rgba(11, 21, 36, 0.04);
+  border-radius: var(--kf-radius-md);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 8px 24px -4px rgba(11, 21, 36, 0.08);
+}
+
+.btn-brand,
+.btn-primary-soft {
+  background: linear-gradient(135deg, var(--kf-navy-850) 0%, var(--kf-navy-950) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-brand:hover,
+.btn-primary-soft:hover {
+  background: linear-gradient(135deg, var(--kf-navy-700) 0%, var(--kf-navy-900) 100%);
+  color: var(--kf-gold-300);
+  border-color: var(--kf-gold-500);
+}
+
+/* Crypto Hero & Proportional Dashboard */
+.crypto-hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr repeat(2, 0.8fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1024px) {
+  .crypto-hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .crypto-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.crypto-hero-card {
+  background: #ffffff;
+  border-radius: var(--kf-radius-lg);
+  padding: 20px 22px;
+  border: 1px solid var(--kf-border);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px -3px rgba(11, 21, 36, 0.05);
+}
+
+.crypto-hero-card.highlight {
+  background: linear-gradient(135deg, #0b1524 0%, #101c2e 60%, #16263d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 28px -5px rgba(11, 21, 36, 0.22);
+}
+
+.crypto-hero-card.highlight::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.crypto-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--kf-text-muted);
+  margin-bottom: 8px;
+}
+
+.crypto-hero-card.highlight .crypto-hero-head {
+  color: var(--kf-gold-400);
+}
+
+.crypto-hero-val {
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.crypto-hero-sub {
+  font-size: 11px;
+  color: var(--kf-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crypto-hero-card.highlight .crypto-hero-sub {
+  color: #94a3b8;
+}
+
+/* Compact Coin Tickers Bar */
+.crypto-tickers-bar {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  scrollbar-width: thin;
+}
+
+.coin-ticker-item {
+  flex: 0 0 250px;
+  min-width: 240px;
+  background: #ffffff;
+  border: 1px solid var(--kf-border);
+  border-radius: var(--kf-radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.crypto-narrative {
+  color: #10b981; /* Hijau muda tema (emerald) */
+  font-weight: 500;
+}
+
+.tv-chart-toolbar .crypto-narrative {
+  color: #34d399; /* Hijau muda cerah di latar gelap */
+}
+
+.coin-ticker-item:hover,
+.coin-ticker-item.active {
+  border-color: var(--kf-gold-500);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.15);
+  transform: translateY(-1px);
+}
+
+.coin-ticker-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coin-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 10px;
+  color: #ffffff;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+}
+
+.coin-badge.btc { background: linear-gradient(135deg, #f7931a 0%, #d87d0e 100%); }
+.coin-badge.eth { background: linear-gradient(135deg, #627eea 0%, #4662d0 100%); }
+.coin-badge.sol { background: linear-gradient(135deg, #14f195 0%, #9945ff 100%); }
+.coin-badge.bnb { background: linear-gradient(135deg, #f3ba2f 0%, #c99313 100%); }
+
+.coin-ticker-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--kf-navy-950);
+  line-height: 1.2;
+}
+
+.coin-ticker-pair {
+  font-size: 10px;
+  color: var(--kf-text-muted);
+}
+
+.coin-ticker-right {
+  text-align: right;
+}
+
+.coin-ticker-price {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--kf-navy-900);
+}
+
+.coin-ticker-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.pill-up {
+  background: var(--kf-emerald-light);
+  color: var(--kf-emerald);
+}
+
+.pill-down {
+  background: var(--kf-rose-light);
+  color: var(--kf-rose);
+}
+
+/* TradingView Real-Time Chart Container */
+.tv-chart-wrapper {
+  background: #ffffff;
+  border: 1px solid var(--kf-border);
+  border-radius: var(--kf-radius-lg);
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 22px -4px rgba(11, 21, 36, 0.05);
+}
+
+.tv-chart-toolbar {
+  padding: 12px 18px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--kf-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tv-symbol-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 650px;
+}
+
+.tv-symbol-btn {
+  background: #ffffff;
+  border: 1px solid var(--kf-border);
+  color: var(--kf-navy-900);
+  padding: 6px 14px;
+  border-radius: var(--kf-radius-sm);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tv-symbol-btn:hover {
+  border-color: var(--kf-gold-500);
+  color: var(--kf-navy-950);
+}
+
+.tv-symbol-btn.active {
+  background: var(--kf-navy-900);
+  color: var(--kf-gold-400);
+  border-color: var(--kf-navy-900);
+}
+
+.tv-chart-frame-box {
+  width: 100%;
+  height: 440px;
+  position: relative;
+  background: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .tv-chart-frame-box {
+    height: 350px;
+  }
+}
+
+/* Live Pulse Indicator */
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kf-emerald);
+  display: inline-block;
+  box-shadow: 0 0 0 rgba(5, 150, 105, 0.4);
+  animation: kfPulse 2s infinite;
+}
+
+@keyframes kfPulse {
+  0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(5, 150, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .live-pulse-dot,
+  .kilau-emas {
+    animation: none !important;
+  }
+  
+  .kartu-atm:hover,
+  .coin-ticker-item:hover {
+    transform: none !important;
+  }
+}
+
+/* History Entry Table Badges */
+.badge-trade-buy {
+  background: var(--kf-emerald-light);
+  color: var(--kf-emerald);
+  border: 1px solid var(--kf-emerald-border);
+  font-weight: 700;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.badge-trade-sell {
+  background: var(--kf-rose-light);
+  color: var(--kf-rose);
+  border: 1px solid var(--kf-rose-border);
+  font-weight: 700;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+/* PnL Coloring */
+.pnl-positive {
+  color: var(--kf-emerald) !important;
+  font-weight: 700;
+}
+
+.pnl-negative {
+  color: var(--kf-rose) !important;
+  font-weight: 700;
+}
+
+/* Coin SVG Logo */
+.coin-svg-icon {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Floating Action Button (FAB) AI Assistant */
+.ai-fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1060;
+  touch-action: none;
+  user-select: none;
+}
+
+.ai-fab-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #74cb3d 0%, #46a120 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(70, 161, 32, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  padding: 0;
+}
+
+.ai-fab-btn:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.ai-fab-btn:hover {
+  border-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(70, 161, 32, 0.45);
+  transform: translateY(-2px);
+}
+
+.ai-fab-icon {
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.ai-fab-pulse {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(116, 203, 61, 0.5);
+  opacity: 0.6;
+  animation: aiFabPulse 2.5s infinite;
+  pointer-events: none;
+}
+
+.ai-fab-btn.is-recording .ai-fab-pulse {
+  border-color: #ef4444;
+  animation: aiFabPulseRec 1s infinite;
+}
+
+.ai-fab-btn.is-recording {
+  border-color: #ef4444;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+
+.ai-fab-spinner {
+  display: none;
+  color: #ffffff;
+}
+
+.ai-fab-btn.is-loading .ai-fab-icon {
+  display: none;
+}
+
+.ai-fab-btn.is-loading .ai-fab-spinner {
+  display: flex;
+}
+
+@keyframes aiFabPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes aiFabPulseRec {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.ai-fab-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: #172419;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ai-fab-container:hover .ai-fab-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal AI Assistant — Tema Hijau CashFlash Modern */
+.ai-modal-header {
+  background: linear-gradient(135deg, #1b4514 0%, #112d0d 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #5eb82f;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.ai-header-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #62be2f 0%, #3e941a 100%);
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(62, 148, 26, 0.35);
+}
+
+.ai-context-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 2px 12px 2px;
+  scrollbar-width: thin;
+}
+
+.ai-context-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f4f8f2;
+  border: 1px solid #d5e5d1;
+  color: #274026;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-context-chip:hover {
+  background: #eaf4e6;
+  border-color: #5eb82f;
+  color: #172b16;
+}
+
+.ai-context-chip.active {
+  background: #2b6d16;
+  color: #ffffff;
+  border-color: #2b6d16;
+  box-shadow: 0 3px 10px rgba(43, 109, 22, 0.25);
+}
+
+.ai-record-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid #72cc3f;
+  background: linear-gradient(135deg, #308018 0%, #1e560d 100%);
+  color: #ffffff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 0 auto;
+  box-shadow: 0 6px 20px rgba(35, 90, 15, 0.30);
+}
+
+.ai-record-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 26px rgba(94, 184, 47, 0.45);
+  border-color: #92ec5d;
+}
+
+.ai-record-btn.recording {
+  border-color: #ef4444;
+  background: #ef4444;
+  color: #ffffff;
+  animation: aiRecordPulse 1.2s infinite;
+}
+
+.ai-record-btn.is-loading-spin {
+  border-color: #5eb82f;
+  background: #469a20;
+  color: #ffffff;
+  pointer-events: none;
+  cursor: wait;
+}
+
+.ai-record-btn.disabled,
+.ai-record-btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+@keyframes aiRecordPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.ai-processing-box {
+  background: rgba(94, 184, 47, 0.08);
+  border: 1px dashed #5eb82f;
+  border-radius: var(--kf-radius-md);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #1c4414;
+}
+
+/* Modal Dialog Modern Presentation */
+#app-modal {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#app-modal .modal-content {
+  border: 1px solid rgba(220, 235, 215, 0.85);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(15, 35, 15, 0.20);
+}
+
+/* Isi modal AI harus bisa menggulir mandiri — header tetap terlihat. */
+#app-modal .ai-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+

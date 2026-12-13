@@ -1,0 +1,19 @@
+.git
+.gitignore
+.env
+.idea
+.vscode
+node_modules
+vendor
+*.log
+.DS_Store
+Thumbs.db
+
+# Data runtime lokal jangan ikut ter-paket ke image
+storage/private/cache/**/*.json
+storage/private/evidence/*
+storage/private/mcp/
+!storage/private/cache/.gitkeep
+!storage/private/cache/crypto/.gitkeep
+!storage/private/cache/yahoo/.gitkeep
+!storage/private/evidence/.gitkeep

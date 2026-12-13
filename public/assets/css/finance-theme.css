@@ -1,0 +1,391 @@
+/**
+ * Tema Visual Keuangan & Koin CashFlash (Finance Theme)
+ * Motif uang, koin emas, kartu ATM perbankan, dan visual finansial premium.
+ * Fungsi: Menyediakan variabel warna emas/hijau, gaya kartu ATM, ID Card Pemantau, dan tombol aksi finansial.
+ * Murni CSS tanpa dependensi library eksternal.
+ */
+
+:root {
+  --emas-primer: #c59b27;
+  --emas-muda: #f5d77f;
+  --emas-tua: #8a6a12;
+  --emas-soft: #fbf7eb;
+  --hijau-dolar: #1f5c3b;
+  --hijau-dolar-muda: #e8f5ee;
+  --hijau-dolar-gelap: #123824;
+  --koin-gradasi: linear-gradient(135deg, #ffd978 0%, #c59b27 50%, #997311 100%);
+  --kartu-bca: linear-gradient(135deg, #163e6e 0%, #0d2746 100%);
+  --kartu-mandiri: linear-gradient(135deg, #184c7a 0%, #0c2944 100%);
+  --kartu-tunai: linear-gradient(135deg, #2b6140 0%, #153924 100%);
+  --kartu-dompet: linear-gradient(135deg, #533979 0%, #2f1d4b 100%);
+  --kartu-emas: linear-gradient(135deg, #876918 0%, #3e3009 100%);
+}
+
+/* Background motif uang & koin halus */
+.auth-story,
+.app-shell {
+  background-color: #f7f9f6;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(197, 155, 39, 0.04) 0%, transparent 25%),
+    radial-gradient(circle at 90% 80%, rgba(31, 92, 59, 0.04) 0%, transparent 30%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23738a70' fill-opacity='0.035' fill-rule='evenodd'%3E%3Ccircle cx='30' cy='30' r='18' stroke='%23738a70' stroke-width='1' fill='none'/%3E%3Ccircle cx='30' cy='30' r='12' stroke='%23738a70' stroke-width='0.5' fill='none'/%3E%3Ctext x='25' y='35' font-family='sans-serif' font-size='11' font-weight='bold'%3ERp%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+.auth-story {
+  background-color: #3b5741 !important;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(245, 215, 127, 0.14) 0%, transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.07'%3E%3Ccircle cx='40' cy='40' r='32'/%3E%3Ccircle cx='40' cy='40' r='24' stroke-dasharray='4 3'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M40 8 v64 M8 40 h64' stroke-opacity='0.04'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+
+/* Badge Keuangan Emas */
+.badge-emas {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--emas-soft);
+  color: var(--emas-tua);
+  border: 1px solid rgba(197, 155, 39, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.badge-emas i {
+  color: var(--emas-primer);
+}
+
+/* Ikon koin timbul pada kartu statistik */
+.stat-icon.emas {
+  background: linear-gradient(135deg, #fbf7eb 0%, #f6eacb 100%);
+  color: #a47c17;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  box-shadow: 0 4px 12px rgba(197, 155, 39, 0.15);
+}
+
+.stat-icon.hijau {
+  background: linear-gradient(135deg, #ebf7ef 0%, #d5eedf 100%);
+  color: #1a6e3e;
+  border: 1px solid rgba(26, 110, 62, 0.25);
+  box-shadow: 0 4px 12px rgba(26, 110, 62, 0.12);
+}
+
+.stat-icon.biru {
+  background: linear-gradient(135deg, #edf4fb 0%, #d8e8f8 100%);
+  color: #1a5b9b;
+  border: 1px solid rgba(26, 91, 155, 0.25);
+}
+
+.stat-icon.rose {
+  background: linear-gradient(135deg, #fcf0f0 0%, #f7dede 100%);
+  color: #b54949;
+  border: 1px solid rgba(181, 73, 73, 0.25);
+}
+
+/* Efek Kartu ATM / Rekening Bank Visual */
+.grid-kartu-atm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.kartu-atm {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px 22px;
+  color: #fff;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 24px -6px rgba(15, 34, 23, 0.22);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.kartu-atm:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -6px rgba(15, 34, 23, 0.32);
+}
+
+/* Ornamen hologram koin di kartu ATM */
+.kartu-atm::after {
+  content: "";
+  position: absolute;
+  right: -25px;
+  bottom: -35px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.kartu-atm.tema-tunai {
+  background: var(--kartu-tunai);
+}
+
+.kartu-atm.tema-bank {
+  background: var(--kartu-bca);
+}
+
+.kartu-atm.tema-ewallet {
+  background: var(--kartu-dompet);
+}
+
+.kartu-atm.tema-lain {
+  background: var(--kartu-emas);
+}
+
+.kartu-atm-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.kartu-chip {
+  width: 36px;
+  height: 26px;
+  background: linear-gradient(135deg, #e7c875 0%, #d4ae43 50%, #b88d22 100%);
+  border-radius: 5px;
+  border: 1px solid #9f7615;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.kartu-chip::before {
+  content: "";
+  position: absolute;
+  inset: 5px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+
+.kartu-jenis {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.kartu-nomor {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  margin: 10px 0 2px;
+}
+
+.kartu-saldo-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.75;
+}
+
+.kartu-saldo-angka {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.kartu-bawah {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 14px;
+}
+
+.kartu-nama {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.kartu-aksi {
+  display: flex;
+  gap: 6px;
+}
+
+.kartu-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.kartu-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+/* ID Card Pengawas / Pemantau Resmi */
+.id-card-pemantau {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+  border: 2px solid #e2cb87;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(197, 155, 39, 0.12);
+  overflow: hidden;
+}
+
+.id-card-pemantau::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--koin-gradasi);
+}
+
+.id-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.id-card-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--emas-tua);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.id-card-kode-kotak {
+  background: #232e26;
+  border: 1px dashed var(--emas-primer);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.id-card-kode-teks {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffd875;
+  letter-spacing: 4px;
+}
+
+.btn-salin-kode {
+  background: var(--emas-primer);
+  color: #172118;
+  font-weight: 700;
+  border: 0;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn-salin-kode:hover {
+  background: #dbb038;
+}
+
+/* Banner Mode Read-Only Pemantau */
+.banner-read-only {
+  background: linear-gradient(90deg, #fbf4df 0%, #fdf8eb 100%);
+  border: 1px solid #ebd493;
+  color: #7b5f13;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.banner-read-only i {
+  font-size: 16px;
+  color: var(--emas-primer);
+}
+
+/* Admin Command Center Cards */
+.admin-kartu-audit {
+  border-left: 4px solid var(--emas-primer) !important;
+}
+
+.admin-kartu-peringatan {
+  border-left: 4px solid #b54949 !important;
+}
+
+.admin-kartu-sukses {
+  border-left: 4px solid #1f5c3b !important;
+}
+
+/* Tombol Aksi Cepat Finansial */
+.btn-emas {
+  background: var(--koin-gradasi);
+  color: #1f1b0a;
+  border: 1px solid #b1881b;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.15s;
+}
+
+.btn-emas:hover {
+  background: linear-gradient(135deg, #ffe08a 0%, #d4aa33 50%, #a88017 100%);
+  color: #0d0a02;
+  box-shadow: 0 4px 14px rgba(197, 155, 39, 0.3);
+}
+
+/* Animasi kilau halus koin */
+@keyframes kilauKoin {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+.kilau-emas {
+  animation: kilauKoin 3s infinite ease-in-out;
+}
