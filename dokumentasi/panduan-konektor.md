@@ -1,20 +1,24 @@
 # Panduan Koneksi MCP CashFlash — Claude, ChatGPT, Gemini & Agent
 
-Diperbarui: 13 Desember 2026
+Diperbarui: 15 Desember 2026
 
 Dokumen ini menjelaskan cara menghubungkan server MCP CashFlash ke aplikasi chat, desktop, dan agent coding. Ada dua jalur utama:
 
 - **Lokal (stdio)** — Claude Desktop / ChatGPT Desktop / Codex / Antigravity menjalankan `bin/mcp-stdio.php` sebagai proses anak. Tidak perlu server web menyala, tidak perlu URL publik.
 - **Remote (Streamable HTTP + OAuth)** — Claude.ai, ChatGPT Web, dan Gemini Apps terhubung ke `https://domain-anda.com/mcp.php`. Wajib HTTPS publik di port 443.
 
+> Dokumen terkait: [06 — Cara Kerja MCP](06-mcp-cara-kerja.md) untuk protokol/autentikasi, [07 — Referensi Tool MCP](07-mcp-referensi-tool.md) untuk parameter tool, dan [08 — Deployment](08-deployment-dan-operasional.md) untuk menyiapkan server.
+
 ---
 
 ## 0. Ringkasan cepat
 
-### Deploy CashFlash saat ini
+### Endpoint deployment
 
-- MCP endpoint: `https://cashflash-e8740f67.easyhost.fun/mcp.php`
-- OAuth issuer: `https://cashflash-e8740f67.easyhost.fun`
+Ganti `domain-anda.com` dengan domain deployment Anda:
+
+- MCP endpoint: `https://domain-anda.com/mcp.php`
+- OAuth issuer: `https://domain-anda.com`
 - Claude dan ChatGPT Web: daftarkan URL MCP di atas, pilih OAuth, lalu login ke CashFlash dan setujui scope yang diminta.
 - Agent/klien yang memakai Bearer token: buat Personal Access Token dari halaman `/mcp-tokens.php`, lalu gunakan header `Authorization: Bearer <token>`.
 
@@ -31,7 +35,7 @@ Dokumen ini menjelaskan cara menghubungkan server MCP CashFlash ke aplikasi chat
 | **Cursor / VS Code / Windsurf / Cline** | Lokal `stdio` atau remote HTTP | Tidak / Ya |
 | **n8n / LangChain / HTTP client** | Remote HTTP + PAT atau OAuth | Ya |
 
-> **Paling mudah untuk komputer ini:** Claude Desktop sudah disetel memakai `stdio`. Lihat bagian 3.1.
+> **Paling mudah untuk klien desktop:** gunakan mode `stdio` lewat `bin/mcp-stdio.php`. Lihat bagian 3.1.
 
 ---
 
@@ -42,7 +46,7 @@ Dokumen ini menjelaskan cara menghubungkan server MCP CashFlash ke aplikasi chat
 | Endpoint remote | `https://domain-anda.com/mcp.php` (atau `/mcp` bila rewrite aktif) |
 | Endpoint lokal | `http://127.0.0.1:8000/mcp.php` |
 | Transport | Streamable HTTP (JSON-RPC 2.0) + adapter stdio |
-| Protokol | `2025-11-25` (handshake + `Mcp-Session-Id`) dan `2026-07-28` (stateless) |
+| Protokol | `2025-03-26`, `2025-06-18`, `2025-11-25` (handshake + `Mcp-Session-Id`) dan `2026-07-28` (stateless) |
 | Autentikasi web | OAuth 2.1 + PKCE `S256` (CIMD / DCR / client manual) |
 | Autentikasi CLI/API | Personal Access Token (PAT), `Authorization: Bearer cfl_...` |
 | Scope | `finance:read`, `finance:write` |
@@ -74,7 +78,7 @@ Setelah mengubah ketiganya, **restart PHP/Apache** dan lakukan ulang autentikasi
 
 ### Opsi A — Deploy permanen (disarankan)
 
-Ikuti bagian deploy di `README.md`. Pastikan `APP_URL`, `MCP_BASE_URL`, dan `MCP_ISSUER_URL` memakai domain HTTPS final.
+Ikuti [08 — Deployment & Operasional](08-deployment-dan-operasional.md). Pastikan `APP_URL`, `MCP_BASE_URL`, dan `MCP_ISSUER_URL` memakai domain HTTPS final.
 
 ### Opsi B — Tunnel sementara untuk uji coba
 
@@ -82,7 +86,7 @@ Contoh dengan Cloudflare Tunnel (butuh `cloudflared`):
 
 ```powershell
 # Terminal 1 — server aplikasi
-php -S 127.0.0.1:8000 -t public
+php -S 127.0.0.1:8000 -t public public/router.php
 
 # Terminal 2 — tunnel HTTPS publik
 cloudflared tunnel --url http://127.0.0.1:8000
@@ -96,7 +100,7 @@ MCP_BASE_URL=https://acak-acak.trycloudflare.com/mcp.php
 MCP_ISSUER_URL=https://acak-acak.trycloudflare.com
 ```
 
-Restart `php -S`, lalu daftarkan `https://acak-acak.trycloudflare.com/mcp.php` di aplikasi tujuan.
+Restart `php -S` dengan `public/router.php`, lalu daftarkan `https://acak-acak.trycloudflare.com/mcp.php` di aplikasi tujuan.
 
 > URL `trycloudflare.com` berubah setiap kali tunnel dijalankan. Setiap perubahan URL membatalkan audience token OAuth lama, jadi connector harus didaftarkan/di-autentikasi ulang. Untuk pemakaian rutin, pakai domain tetap.
 
@@ -104,29 +108,31 @@ Restart `php -S`, lalu daftarkan `https://acak-acak.trycloudflare.com/mcp.php` d
 
 ## 3. Claude
 
-### 3.1 Claude Desktop lokal — sudah disiapkan di komputer ini
+### 3.1 Claude Desktop lokal — mode stdio
 
-Claude Desktop membaca server MCP lokal dari `claude_desktop_config.json`. Pada instalasi Microsoft Store/portable di komputer ini, lokasinya:
-
-```text
-C:\Users\ASUS P1403CDA\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude_desktop_config.json
-```
-
-Instalasi standar biasanya memakai:
+Claude Desktop membaca server MCP lokal dari `claude_desktop_config.json`. Lokasi umum:
 
 ```text
 %APPDATA%\Claude\claude_desktop_config.json
 ```
 
-Entri yang sudah dipasang:
+Instalasi Microsoft Store/portable kadang memakai lokasi lain, misalnya:
+
+```text
+%LOCALAPPDATA%\Claude-Data\<id>\claude_desktop_config.json
+```
+
+Gunakan menu **Settings → Developer → Edit Config** bila tersedia, atau cari file yang benar-benar dibuka aplikasi.
+
+Contoh entri (ganti path sesuai komputer Anda):
 
 ```json
 {
   "mcpServers": {
     "CashFlash": {
-      "command": "C:\\xampp\\php\\php.exe",
+      "command": "C:\\path\\ke\\php\\php.exe",
       "args": [
-        "C:\\Users\\ASUS P1403CDA\\Documents\\DINOTE\\cashflash-mcp\\bin\\mcp-stdio.php"
+        "C:\\path\\ke\\cashflash-mcp\\bin\\mcp-stdio.php"
       ],
       "env": {
         "MCP_TOKEN": "cfl_..."
@@ -136,12 +142,17 @@ Entri yang sudah dipasang:
 }
 ```
 
+Buat token lebih dulu:
+
+```powershell
+php bin/mcp-token.php create email@anda.com "Claude Desktop" "finance:read finance:write" 365
+```
+
 Catatan:
 
-- Token asli sudah tertulis di file config tersebut. Jangan menyalin file itu ke repository, screenshot, atau chat publik.
-- Token dibuat dengan label **Claude Desktop**, akun `gombitzy@gmail.com`, scope `finance:read finance:write`, masa berlaku 365 hari.
-- Backup config lama tersimpan di folder yang sama dengan nama `claude_desktop_config.json.backup-YYYYMMDD-HHMMSS`.
+- Token mentah hanya tampil sekali. Simpan di config dan jangan commit/screenshot/chat publik.
 - Server berjalan langsung sebagai proses `php.exe`; **tidak perlu** menjalankan `php -S`.
+- Backup config lama sebelum mengedit.
 
 **Cara mengaktifkan:**
 
@@ -150,18 +161,16 @@ Catatan:
 3. Mulai percakapan baru, lalu buka menu tools/connectors di kotak pesan dan cari **CashFlash**. Lokasi menu bisa berbeda antar versi; cari label "MCP", ikon tools, atau "Connectors".
 4. Minta Claude memanggil `get_financial_summary` untuk memastikan koneksi.
 
-**Jika ingin mengedit lewat aplikasi:** Settings → Developer → **Edit Config** (pada versi yang menyediakan menu ini). Setelah disimpan, restart total.
-
 **Verifikasi tanpa Claude Desktop** (jalankan di PowerShell):
 
 ```powershell
 $env:MCP_TOKEN = "cfl_..."   # token yang ada di config
 '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"cek","version":"1.0"}}}',
 '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' |
-  & 'C:\xampp\php\php.exe' 'C:\Users\ASUS P1403CDA\Documents\DINOTE\cashflash-mcp\bin\mcp-stdio.php'
+  & 'C:\path\ke\php\php.exe' 'C:\path\ke\cashflash-mcp\bin\mcp-stdio.php'
 ```
 
-Harus muncul `CashFlash MCP` dan 23 tool tanpa pesan error.
+Harus muncul `CashFlash MCP` dan **24 tool** tanpa pesan error.
 
 **Mengganti token / akun:**
 
@@ -169,9 +178,9 @@ Harus muncul `CashFlash MCP` dan 23 tool tanpa pesan error.
 # Buat token baru
 php bin/mcp-token.php create email@anda.com "Claude Desktop" "finance:read finance:write" 365
 
-# Lihat dan cabut token
+# Lihat dan cabut token (revoke memakai 12 karakter prefix, termasuk cfl_)
 php bin/mcp-token.php list email@anda.com
-php bin/mcp-token.php revoke cfl_xxxxxxxxxxxx
+php bin/mcp-token.php revoke cfl_xxxxxxxx
 ```
 
 Ganti nilai `MCP_TOKEN` di config, lalu restart Claude Desktop.
@@ -180,7 +189,7 @@ Ganti nilai `MCP_TOKEN` di config, lalu restart Claude Desktop.
 
 | Kebutuhan | Script | Env |
 |---|---|---|
-| Tanpa server HTTP (dipakai sekarang) | `bin/mcp-stdio.php` | `MCP_TOKEN` |
+| Tanpa server HTTP | `bin/mcp-stdio.php` | `MCP_TOKEN` |
 | Server `php -S` + PAT | `bin/mcp-http-bridge.php` | `MCP_URL`, `MCP_TOKEN` |
 | Server `php -S` + OAuth dinamis | `bin/mcp-oauth-bridge.php` | `MCP_URL`, `MCP_ISSUER`, `MCP_TOKEN_FILE` |
 
@@ -222,8 +231,8 @@ Lokal stdio — buat `.mcp.json` di root proyek:
   "mcpServers": {
     "cashflash": {
       "type": "stdio",
-      "command": "C:\\xampp\\php\\php.exe",
-      "args": ["C:\\Users\\ASUS P1403CDA\\Documents\\DINOTE\\cashflash-mcp\\bin\\mcp-stdio.php"],
+      "command": "C:\\path\\ke\\php\\php.exe",
+      "args": ["C:\\path\\ke\\cashflash-mcp\\bin\\mcp-stdio.php"],
       "env": { "MCP_TOKEN": "cfl_..." }
     }
   }
@@ -260,8 +269,8 @@ Lewat UI:
 1. **Settings → MCP servers → Add server**.
 2. Pilih **STDIO**.
 3. Name: `CashFlash`
-4. Command: `C:\xampp\php\php.exe`
-5. Args: `C:\Users\ASUS P1403CDA\Documents\DINOTE\cashflash-mcp\bin\mcp-stdio.php`
+4. Command: `C:\path\ke\php\php.exe`
+5. Args: `C:\path\ke\cashflash-mcp\bin\mcp-stdio.php`
 6. Env: `MCP_TOKEN=cfl_...`
 7. **Save → Restart**, lalu ketik `/mcp` di kotak pesan.
 
@@ -269,8 +278,8 @@ Lewat `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.cashflash]
-command = 'C:\xampp\php\php.exe'
-args = ['C:\Users\ASUS P1403CDA\Documents\DINOTE\cashflash-mcp\bin\mcp-stdio.php']
+command = 'C:\path\ke\php\php.exe'
+args = ['C:\path\ke\cashflash-mcp\bin\mcp-stdio.php']
 env = { MCP_TOKEN = 'cfl_...' }
 ```
 
@@ -332,8 +341,8 @@ Lokal stdio:
 {
   "mcpServers": {
     "cashflash": {
-      "command": "C:\\xampp\\php\\php.exe",
-      "args": ["C:\\Users\\ASUS P1403CDA\\Documents\\DINOTE\\cashflash-mcp\\bin\\mcp-stdio.php"],
+      "command": "C:\\path\\ke\\php\\php.exe",
+      "args": ["C:\\path\\ke\\cashflash-mcp\\bin\\mcp-stdio.php"],
       "env": { "MCP_TOKEN": "cfl_..." }
     }
   }
@@ -363,8 +372,8 @@ Remote HTTP dengan OAuth: cukup `serverUrl`, lalu jalankan `/mcp` di CLI atau kl
 {
   "mcpServers": {
     "cashflash": {
-      "command": "C:\\xampp\\php\\php.exe",
-      "args": ["C:\\Users\\ASUS P1403CDA\\Documents\\DINOTE\\cashflash-mcp\\bin\\mcp-stdio.php"],
+      "command": "C:\\path\\ke\\php\\php.exe",
+      "args": ["C:\\path\\ke\\cashflash-mcp\\bin\\mcp-stdio.php"],
       "env": { "MCP_TOKEN": "cfl_..." }
     }
   }
@@ -385,8 +394,8 @@ Periksa dengan `/mcp`.
 {
   "mcpServers": {
     "cashflash": {
-      "command": "C:\\xampp\\php\\php.exe",
-      "args": ["C:\\Users\\ASUS P1403CDA\\Documents\\DINOTE\\cashflash-mcp\\bin\\mcp-stdio.php"],
+      "command": "C:\\path\\ke\\php\\php.exe",
+      "args": ["C:\\path\\ke\\cashflash-mcp\\bin\\mcp-stdio.php"],
       "env": { "MCP_TOKEN": "cfl_..." }
     }
   }
@@ -404,8 +413,8 @@ Buat `.vscode/mcp.json`:
   "servers": {
     "cashflash": {
       "type": "stdio",
-      "command": "C:\\xampp\\php\\php.exe",
-      "args": ["C:\\Users\\ASUS P1403CDA\\Documents\\DINOTE\\cashflash-mcp\\bin\\mcp-stdio.php"],
+      "command": "C:\\path\\ke\\php\\php.exe",
+      "args": ["C:\\path\\ke\\cashflash-mcp\\bin\\mcp-stdio.php"],
       "env": { "MCP_TOKEN": "cfl_..." }
     }
   }
@@ -448,17 +457,19 @@ Klien era `2026-07-28` cukup mengirim `params._meta["io.modelcontextprotocol/pro
 
 ## 7. Tool yang tersedia
 
+Total **24 tool**. Parameter lengkap dan contoh respons ada di [07 — Referensi Tool MCP](07-mcp-referensi-tool.md).
+
 | Grup | Tool |
 |---|---|
 | Akun | `list_accounts`, `create_account`, `update_account`, `archive_account` |
 | Transaksi | `list_transactions`, `get_transaction`, `create_transaction`, `update_transaction`, `delete_transaction` |
 | Anggaran | `list_budgets`, `set_budget`, `copy_budget_previous_month` |
-| Tabungan | `list_savings`, `create_saving`, `contribute_saving`, `withdraw_saving` |
+| Tabungan | `list_savings`, `create_saving`, `contribute_saving`, `withdraw_saving`, `purchase_saving` |
 | Utang/piutang | `list_debts`, `create_debt`, `record_debt_payment` |
 | Investasi | `list_investments`, `record_investment_trade` |
 | Ringkasan | `get_financial_summary`, `list_categories` |
 
-Semua nominal dalam IDR. Tambahkan `"dry_run": true` pada argumen untuk validasi tanpa menyimpan. Panggil `list_accounts` dan `list_categories` sebelum menulis.
+Semua nominal dalam IDR. Tambahkan `"dry_run": true` pada argumen untuk validasi bentuk tanpa menyimpan. Panggil `list_accounts` dan `list_categories` sebelum menulis. `purchase_saving` dipakai saat target tabungan sudah cukup dan ingin ditandai dibeli/dipakai.
 
 ---
 
@@ -470,7 +481,7 @@ php bin/mcp-token.php create email@anda.com "Nama Klien" "finance:read finance:w
 
 # Daftar dan cabut
 php bin/mcp-token.php list email@anda.com
-php bin/mcp-token.php revoke cfl_xxxxxxxxxxxx
+php bin/mcp-token.php revoke cfl_ab12cd34
 ```
 
 - Gunakan **satu token per klien** agar bisa dicabut terpisah.
@@ -511,7 +522,7 @@ php bin/mcp-token.php revoke cfl_xxxxxxxxxxxx
 ### 10.2 Untuk agent yang punya akses terminal/file
 
 > Hubungkan server MCP CashFlash ke lingkungan ini.
-> - Proyek: `C:\Users\ASUS P1403CDA\Documents\DINOTE\cashflash-mcp`
+> - Proyek: `C:\path\ke\cashflash-mcp`
 > - Endpoint remote: `https://domain-anda.com/mcp.php`
 > - Untuk lokal, pakai `bin/mcp-stdio.php` dengan env `MCP_TOKEN`.
 > - Buat/perbarui konfigurasi MCP klien ini dengan nama server `cashflash`.
@@ -526,7 +537,7 @@ php bin/mcp-token.php revoke cfl_xxxxxxxxxxxx
 1. `APP_URL`, `MCP_BASE_URL`, dan `MCP_ISSUER_URL` konsisten (HTTPS untuk connector cloud).
 2. `php bin/migrate-mcp.php` sudah dijalankan pada database existing.
 3. `POST /mcp.php` tanpa token → `401` + header `WWW-Authenticate`.
-4. OAuth discovery aktif: `/.well-known/oauth-protected-resource` dan `/.well-known/oauth-authorization-server` (Apache/Nginx), atau `/oauth/metadata.php` saat `php -S`.
+4. OAuth discovery aktif: `/.well-known/oauth-protected-resource` dan `/.well-known/oauth-authorization-server`. Untuk PHP built-in server, start dengan `public/router.php` agar URL discovery ini diarahkan ke metadata handler.
 5. Token/PAT dibuat khusus per klien dan disimpan aman.
 6. Claude Desktop diuji dengan `initialize` + `tools/list` (bagian 3.1).
 7. Connector cloud diuji dengan `get_financial_summary`.

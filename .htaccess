@@ -32,8 +32,8 @@ DirectoryIndex index.php
     # Semua yang diawali titik (.env, .git, ...)
     RewriteRule ^\. - [F,L,NC]
 
-    # Kode sumber, konfigurasi, database, penyimpanan privat, & tes
-    RewriteRule ^(?:app|bin|config|database|storage|tests)(?:/|$) - [F,L,NC]
+    # Kode sumber, konfigurasi, database, penyimpanan privat, tes, & dokumentasi internal
+    RewriteRule ^(?:app|bin|config|database|storage|tests|dokumentasi)(?:/|$) - [F,L,NC]
 
     # Berkas infra/proyek
     RewriteRule ^(?:Dockerfile|docker-compose\.yml|README\.md)$ - [F,L,NC]
