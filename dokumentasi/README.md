@@ -204,7 +204,7 @@ Buka `http://localhost:8000`. Detail deployment, migrasi, Nginx, dan checklist g
 
 ## 7. MCP singkat
 
-- **Endpoint remote:** `https://domain-anda.com/mcp.php` (atau `/mcp` bila rewrite aktif).
+- **Endpoint remote:** `https://domain-anda.com/mcp` (kanonik; `/mcp.php` tetap berfungsi sebagai alias).
 - **Transport:** Streamable HTTP (JSON-RPC 2.0) + adapter stdio untuk klien desktop.
 - **Autentikasi:** OAuth 2.1 + PKCE `S256` untuk connector web; Personal Access Token (`Authorization: Bearer cfl_...`) untuk CLI/API.
 - **Scope:** `finance:read`, `finance:write`.

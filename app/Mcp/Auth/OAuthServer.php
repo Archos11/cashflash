@@ -170,8 +170,8 @@ final class OAuthServer
         if ($method !== 'S256' || !preg_match('/^[A-Za-z0-9_-]{43,128}$/', $challenge)) {
             throw new RuntimeException('PKCE S256 wajib digunakan.', 400);
         }
-        $resource = (string)($params['resource'] ?? $this->resource());
-        if (rtrim($resource, '/') !== rtrim($this->resource(), '/')) {
+        $resource = TokenService::normalizeResource((string)($params['resource'] ?? $this->resource()));
+        if ($resource !== TokenService::normalizeResource($this->resource())) {
             throw new RuntimeException('Parameter resource tidak sesuai dengan MCP server ini.', 400);
         }
         $requested = TokenService::parseScopes((string)($params['scope'] ?? ''));
@@ -240,8 +240,8 @@ final class OAuthServer
         if ($verifier === '' || !hash_equals((string)$row['code_challenge'], TokenService::pkceChallenge($verifier))) {
             throw new RuntimeException('PKCE code_verifier tidak valid.', 400);
         }
-        $resource = (string)($post['resource'] ?? $row['resource']);
-        if (rtrim($resource, '/') !== rtrim((string)$row['resource'], '/')) {
+        $resource = TokenService::normalizeResource((string)($post['resource'] ?? $row['resource']));
+        if ($resource !== TokenService::normalizeResource((string)$row['resource'])) {
             throw new RuntimeException('Parameter resource tidak cocok.', 400);
         }
         $pdo->prepare('UPDATE mcp_oauth_codes SET used_at = NOW() WHERE code_hash = :hash')
@@ -250,7 +250,7 @@ final class OAuthServer
             (int)$row['id_pengguna'],
             (string)$client['client_id'],
             (string)$row['scopes'],
-            rtrim($resource, '/')
+            $resource
         );
         $pdo->commit();
         return $tokens;
@@ -291,8 +291,8 @@ final class OAuthServer
         if (!$row || (string)$row['client_id'] !== (string)$client['client_id']) {
             throw new RuntimeException('Refresh token tidak valid.', 400);
         }
-        $resource = (string)($post['resource'] ?? $row['resource']);
-        if (rtrim($resource, '/') !== rtrim((string)$row['resource'], '/')) {
+        $resource = TokenService::normalizeResource((string)($post['resource'] ?? $row['resource']));
+        if ($resource !== TokenService::normalizeResource((string)$row['resource'])) {
             throw new RuntimeException('Parameter resource tidak cocok.', 400);
         }
         $pdo->prepare('UPDATE mcp_oauth_tokens SET revoked_at = NOW() WHERE token_hash = :hash')
@@ -301,7 +301,7 @@ final class OAuthServer
             (int)$row['id_pengguna'],
             (string)$client['client_id'],
             (string)$row['scopes'],
-            rtrim($resource, '/')
+            $resource
         );
         $pdo->commit();
         return $tokens;

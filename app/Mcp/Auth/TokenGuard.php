@@ -132,8 +132,9 @@ final class TokenGuard
             return null;
         }
         // Audience binding (RFC 8707): token hanya berlaku untuk resource ini.
-        $resource = rtrim((string)$row['resource'], '/');
-        $expected = rtrim((string)($this->config['mcp']['base_url'] ?? ''), '/');
+        // Alias lama /mcp.php disamakan dengan /mcp agar token yang sudah terbit tetap valid.
+        $resource = TokenService::normalizeResource((string)$row['resource']);
+        $expected = TokenService::normalizeResource((string)($this->config['mcp']['base_url'] ?? ''));
         if ($resource !== $expected) {
             return null;
         }

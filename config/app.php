@@ -90,7 +90,7 @@ return [
     'mcp' => [
         'enabled' => filter_var(getenv('MCP_ENABLED') ?: 'true', FILTER_VALIDATE_BOOLEAN),
         'base_url' => rtrim(
-            getenv('MCP_BASE_URL') ?: (rtrim(getenv('APP_URL') ?: '', '/') . '/mcp.php'),
+            getenv('MCP_BASE_URL') ?: (rtrim(getenv('APP_URL') ?: '', '/') . '/mcp'),
             '/'
         ),
         'issuer' => rtrim(getenv('MCP_ISSUER_URL') ?: (getenv('APP_URL') ?: ''), '/'),

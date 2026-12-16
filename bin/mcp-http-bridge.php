@@ -9,11 +9,11 @@ declare(strict_types=1);
  * endpoint CashFlash yang berjalan lewat `php -S 127.0.0.1:8000 -t public`.
  *
  * Environment:
- *   MCP_URL   = http://127.0.0.1:8000/mcp.php
+ *   MCP_URL   = http://127.0.0.1:8000/mcp
  *   MCP_TOKEN = cfl_.... (Personal Access Token)
  */
 
-$url = rtrim((string)(getenv('MCP_URL') ?: 'http://127.0.0.1:8000/mcp.php'), '/');
+$url = rtrim((string)(getenv('MCP_URL') ?: 'http://127.0.0.1:8000/mcp'), '/');
 $token = (string)(getenv('MCP_TOKEN') ?: '');
 if ($token === '') {
     fwrite(STDERR, "MCP_TOKEN wajib diisi di environment.\n");

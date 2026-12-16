@@ -11,12 +11,12 @@ declare(strict_types=1);
  * lalu login lagi dengan akun yang diinginkan.
  *
  * Environment:
- *   MCP_URL        = http://127.0.0.1:8000/mcp.php
+ *   MCP_URL        = http://127.0.0.1:8000/mcp
  *   MCP_ISSUER     = http://127.0.0.1:8000
  *   MCP_TOKEN_FILE = C:/.../storage/private/mcp/claude-desktop-oauth.json
  */
 
-$url = rtrim((string)(getenv('MCP_URL') ?: 'http://127.0.0.1:8000/mcp.php'), '/');
+$url = rtrim((string)(getenv('MCP_URL') ?: 'http://127.0.0.1:8000/mcp'), '/');
 $issuer = rtrim((string)(getenv('MCP_ISSUER') ?: ''), '/');
 if ($issuer === '') {
     $parts = parse_url($url);

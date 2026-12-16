@@ -4,12 +4,12 @@ declare(strict_types=1);
 /**
  * Smoke test HTTP untuk endpoint MCP yang sudah berjalan.
  *
- *   MCP_TEST_URL=https://domain/mcp.php MCP_TEST_TOKEN=cfl_xxx php tests/mcp_smoke.php
+ *   MCP_TEST_URL=https://domain/mcp MCP_TEST_TOKEN=cfl_xxx php tests/mcp_smoke.php
  *
  * Membutuhkan ekstensi cURL dan koneksi ke server dengan tabel MCP ter-migrasi.
  */
 
-$url = getenv('MCP_TEST_URL') ?: 'http://127.0.0.1:8000/mcp.php';
+$url = getenv('MCP_TEST_URL') ?: 'http://127.0.0.1:8000/mcp';
 $token = getenv('MCP_TEST_TOKEN') ?: '';
 if ($token === '') {
     fwrite(STDERR, "Set MCP_TEST_TOKEN dengan Personal Access Token terlebih dahulu.\n");

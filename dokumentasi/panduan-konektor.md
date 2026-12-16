@@ -5,7 +5,7 @@ Diperbarui: 15 Desember 2026
 Dokumen ini menjelaskan cara menghubungkan server MCP CashFlash ke aplikasi chat, desktop, dan agent coding. Ada dua jalur utama:
 
 - **Lokal (stdio)** — Claude Desktop / ChatGPT Desktop / Codex / Antigravity menjalankan `bin/mcp-stdio.php` sebagai proses anak. Tidak perlu server web menyala, tidak perlu URL publik.
-- **Remote (Streamable HTTP + OAuth)** — Claude.ai, ChatGPT Web, dan Gemini Apps terhubung ke `https://domain-anda.com/mcp.php`. Wajib HTTPS publik di port 443.
+- **Remote (Streamable HTTP + OAuth)** — Claude.ai, ChatGPT Web, dan Gemini Apps terhubung ke `https://domain-anda.com/mcp`. Wajib HTTPS publik di port 443.
 
 > Dokumen terkait: [06 — Cara Kerja MCP](06-mcp-cara-kerja.md) untuk protokol/autentikasi, [07 — Referensi Tool MCP](07-mcp-referensi-tool.md) untuk parameter tool, dan [08 — Deployment](08-deployment-dan-operasional.md) untuk menyiapkan server.
 
@@ -17,7 +17,7 @@ Dokumen ini menjelaskan cara menghubungkan server MCP CashFlash ke aplikasi chat
 
 Ganti `domain-anda.com` dengan domain deployment Anda:
 
-- MCP endpoint: `https://domain-anda.com/mcp.php`
+- MCP endpoint: `https://domain-anda.com/mcp`
 - OAuth issuer: `https://domain-anda.com`
 - Claude dan ChatGPT Web: daftarkan URL MCP di atas, pilih OAuth, lalu login ke CashFlash dan setujui scope yang diminta.
 - Agent/klien yang memakai Bearer token: buat Personal Access Token dari halaman `/mcp-tokens.php`, lalu gunakan header `Authorization: Bearer <token>`.
@@ -43,8 +43,8 @@ Ganti `domain-anda.com` dengan domain deployment Anda:
 
 | Item | Nilai |
 |---|---|
-| Endpoint remote | `https://domain-anda.com/mcp.php` (atau `/mcp` bila rewrite aktif) |
-| Endpoint lokal | `http://127.0.0.1:8000/mcp.php` |
+| Endpoint remote | `https://domain-anda.com/mcp` (kanonik; `/mcp.php` tetap berfungsi sebagai alias) |
+| Endpoint lokal | `http://127.0.0.1:8000/mcp` |
 | Transport | Streamable HTTP (JSON-RPC 2.0) + adapter stdio |
 | Protokol | `2025-03-26`, `2025-06-18`, `2025-11-25` (handshake + `Mcp-Session-Id`) dan `2026-07-28` (stateless) |
 | Autentikasi web | OAuth 2.1 + PKCE `S256` (CIMD / DCR / client manual) |
@@ -55,11 +55,11 @@ Ganti `domain-anda.com` dengan domain deployment Anda:
 
 ### Audience binding
 
-`MCP_BASE_URL` di `.env` harus **persis sama** dengan URL yang didaftarkan di klien, termasuk skema, host, port, dan path. Token OAuth diikat ke URL ini. `localhost` dan `127.0.0.1` dianggap dua resource berbeda.
+`MCP_BASE_URL` di `.env` harus **persis sama** dengan URL yang didaftarkan di klien, termasuk skema, host, port, dan path. Token OAuth diikat ke URL ini. `localhost` dan `127.0.0.1` dianggap dua resource berbeda. Akhiran `/mcp.php` dan `/mcp` dinormalkan ke bentuk kanonik, jadi klien lama yang masih memakai `/mcp.php` tetap diterima.
 
 ```env
 APP_URL=https://domain-anda.com
-MCP_BASE_URL=https://domain-anda.com/mcp.php
+MCP_BASE_URL=https://domain-anda.com/mcp
 MCP_ISSUER_URL=https://domain-anda.com
 ```
 
@@ -96,11 +96,11 @@ Salin URL yang diberikan (mis. `https://acak-acak.trycloudflare.com`), lalu ubah
 
 ```env
 APP_URL=https://acak-acak.trycloudflare.com
-MCP_BASE_URL=https://acak-acak.trycloudflare.com/mcp.php
+MCP_BASE_URL=https://acak-acak.trycloudflare.com/mcp
 MCP_ISSUER_URL=https://acak-acak.trycloudflare.com
 ```
 
-Restart `php -S` dengan `public/router.php`, lalu daftarkan `https://acak-acak.trycloudflare.com/mcp.php` di aplikasi tujuan.
+Restart `php -S` dengan `public/router.php`, lalu daftarkan `https://acak-acak.trycloudflare.com/mcp` di aplikasi tujuan.
 
 > URL `trycloudflare.com` berubah setiap kali tunnel dijalankan. Setiap perubahan URL membatalkan audience token OAuth lama, jadi connector harus didaftarkan/di-autentikasi ulang. Untuk pemakaian rutin, pakai domain tetap.
 
@@ -202,7 +202,7 @@ Berlaku untuk Claude, Cowork, dan Claude Desktop pada paket Free (maksimal 1 con
 3. Klik **+ Add → Add custom connector**.
 4. Isi:
    - Name: `CashFlash`
-   - URL: `https://domain-anda.com/mcp.php`
+   - URL: `https://domain-anda.com/mcp`
 5. Pada **Sign-in method**, pilih **OAuth**. Claude biasanya mendeteksi otomatis; biarkan **Automatic registration (DCR)** atau **Claude's OAuth client (CIMD)** selama server mendukungnya.
 6. Klik **Add**, lalu **Connect**. Login ke CashFlash dan setujui `finance:read` + `finance:write`.
 7. Dalam percakapan, klik **+ → Connectors** untuk mengaktifkan CashFlash pada percakapan itu.
@@ -218,7 +218,7 @@ Catatan penting:
 Remote OAuth:
 
 ```bash
-claude mcp add --transport http cashflash https://domain-anda.com/mcp.php
+claude mcp add --transport http cashflash https://domain-anda.com/mcp
 claude mcp list
 ```
 
@@ -253,7 +253,7 @@ Ketersediaan mengikuti paket/workspace. Dokumentasi OpenAI (Desember 2026) menye
 2. Buka `https://chatgpt.com/plugins`.
 3. Klik tombol **+**, lalu **Add custom MCP server**.
 4. Isi nama `CashFlash` dan deskripsi singkat (mis. "Kelola akun, transaksi, anggaran, tabungan, utang, dan investasi").
-5. Pada **Connection**, masukkan `https://domain-anda.com/mcp.php` — atau pilih **Tunnel** dan pilih tunnel yang tersedia.
+5. Pada **Connection**, masukkan `https://domain-anda.com/mcp` — atau pilih **Tunnel** dan pilih tunnel yang tersedia.
 6. Konfigurasi autentikasi **OAuth**. Server CashFlash mendukung discovery, DCR, dan PKCE, jadi tidak perlu client ID manual.
 7. Centang pernyataan risiko, klik **Create as a plugin**, lalu selesaikan **Connect** dan setujui scope.
 8. Periksa tool yang ditemukan, lalu mulai percakapan baru dan ketik `@` untuk memilih plugin CashFlash.
@@ -287,7 +287,7 @@ Remote HTTP:
 
 ```toml
 [mcp_servers.cashflash]
-url = 'https://domain-anda.com/mcp.php'
+url = 'https://domain-anda.com/mcp'
 ```
 
 Lalu jalankan `codex mcp login cashflash` untuk OAuth, atau isi `bearer_token_env_var` / `http_headers` bila memakai PAT.
@@ -300,7 +300,7 @@ Lalu jalankan `codex mcp login cashflash` untuk OAuth, atau isi `bearer_token_en
   "tools": [{
     "type": "mcp",
     "server_label": "cashflash",
-    "server_url": "https://domain-anda.com/mcp.php",
+    "server_url": "https://domain-anda.com/mcp",
     "headers": { "Authorization": "Bearer cfl_xxxx" },
     "require_approval": {
       "never": { "tool_names": ["list_accounts", "get_financial_summary"] }
@@ -319,7 +319,7 @@ Gemini Apps kini bisa menguji custom MCP server lewat Developer Mode. Koneksi be
 
 1. Buka `https://gemini.google.com/devmode` (atau **Settings → Gemini Apps Developer Mode**).
 2. Pada dialog **Choose an app**, klik **+ Create new**.
-3. Isi **MCP Server URL** dengan `https://domain-anda.com/mcp.php`.
+3. Isi **MCP Server URL** dengan `https://domain-anda.com/mcp`.
 4. Jika memakai OAuth client manual, buka **Additional settings → Show more** dan isi Client ID/Secret. Untuk CashFlash, biarkan **Dynamic Client Registration** aktif.
 5. Baca peringatan keamanan, centang persetujuan, lalu **Connect**.
 6. Beri nama app (mis. `CashFlash`), periksa daftar **Available actions**, lalu **Connect**.
@@ -355,7 +355,7 @@ Remote HTTP dengan PAT:
 {
   "mcpServers": {
     "cashflash": {
-      "serverUrl": "https://domain-anda.com/mcp.php",
+      "serverUrl": "https://domain-anda.com/mcp",
       "headers": { "Authorization": "Bearer cfl_..." }
     }
   }
@@ -402,7 +402,7 @@ Periksa dengan `/mcp`.
 }
 ```
 
-Untuk remote, ganti dengan `"url": "https://domain-anda.com/mcp.php"` dan header bila memakai PAT.
+Untuk remote, ganti dengan `"url": "https://domain-anda.com/mcp"` dan header bila memakai PAT.
 
 ### VS Code
 
@@ -421,7 +421,7 @@ Buat `.vscode/mcp.json`:
 }
 ```
 
-Untuk HTTP: `"type": "http"`, `"url": "https://domain-anda.com/mcp.php"`, dan `"headers"` bila perlu.
+Untuk HTTP: `"type": "http"`, `"url": "https://domain-anda.com/mcp"`, dan `"headers"` bila perlu.
 
 ### Windsurf / Cline / Continue
 
@@ -432,7 +432,7 @@ Umumnya menerima format `mcpServers` yang sama dengan Cursor. Untuk klien yang h
 Satu pesan JSON-RPC per `POST`. Header `Accept` wajib memuat dua tipe:
 
 ```bash
-curl -X POST https://domain-anda.com/mcp.php \
+curl -X POST https://domain-anda.com/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -H 'Authorization: Bearer cfl_xxx' \
@@ -442,7 +442,7 @@ curl -X POST https://domain-anda.com/mcp.php \
 Simpan `Mcp-Session-Id` dari response, lalu sertakan pada request berikutnya:
 
 ```bash
-curl -X POST https://domain-anda.com/mcp.php \
+curl -X POST https://domain-anda.com/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -H 'Authorization: Bearer cfl_xxx' \
@@ -517,13 +517,13 @@ php bin/mcp-token.php revoke cfl_ab12cd34
 
 ### 10.1 Untuk aplikasi chat (Claude.ai, ChatGPT Web, Gemini)
 
-> Saya punya server MCP CashFlash di `https://domain-anda.com/mcp.php`. Bantu saya menghubungkannya lewat menu connector aplikasi ini. Server memakai OAuth 2.1 + PKCE dengan scope `finance:read` dan `finance:write`. Setelah terhubung, panggil `get_financial_summary` dan `list_accounts` untuk memastikan koneksi berhasil, lalu ringkas saldo saya. Jika aplikasi ini tidak mendukung custom MCP connector, jelaskan alternatifnya dan berikan langkah yang bisa saya jalankan sendiri.
+> Saya punya server MCP CashFlash di `https://domain-anda.com/mcp`. Bantu saya menghubungkannya lewat menu connector aplikasi ini. Server memakai OAuth 2.1 + PKCE dengan scope `finance:read` dan `finance:write`. Setelah terhubung, panggil `get_financial_summary` dan `list_accounts` untuk memastikan koneksi berhasil, lalu ringkas saldo saya. Jika aplikasi ini tidak mendukung custom MCP connector, jelaskan alternatifnya dan berikan langkah yang bisa saya jalankan sendiri.
 
 ### 10.2 Untuk agent yang punya akses terminal/file
 
 > Hubungkan server MCP CashFlash ke lingkungan ini.
 > - Proyek: `C:\path\ke\cashflash-mcp`
-> - Endpoint remote: `https://domain-anda.com/mcp.php`
+> - Endpoint remote: `https://domain-anda.com/mcp`
 > - Untuk lokal, pakai `bin/mcp-stdio.php` dengan env `MCP_TOKEN`.
 > - Buat/perbarui konfigurasi MCP klien ini dengan nama server `cashflash`.
 > - Jangan menaruh token mentah di file yang akan di-commit.
@@ -536,7 +536,7 @@ php bin/mcp-token.php revoke cfl_ab12cd34
 
 1. `APP_URL`, `MCP_BASE_URL`, dan `MCP_ISSUER_URL` konsisten (HTTPS untuk connector cloud).
 2. `php bin/migrate-mcp.php` sudah dijalankan pada database existing.
-3. `POST /mcp.php` tanpa token → `401` + header `WWW-Authenticate`.
+3. `POST /mcp` tanpa token → `401` + header `WWW-Authenticate`.
 4. OAuth discovery aktif: `/.well-known/oauth-protected-resource` dan `/.well-known/oauth-authorization-server`. Untuk PHP built-in server, start dengan `public/router.php` agar URL discovery ini diarahkan ke metadata handler.
 5. Token/PAT dibuat khusus per klien dan disimpan aman.
 6. Claude Desktop diuji dengan `initialize` + `tools/list` (bagian 3.1).

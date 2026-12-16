@@ -107,7 +107,8 @@ final class OAuthController extends BaseController
             || !preg_match('/^[A-Za-z0-9_-]{43,128}$/', (string)($p['code_challenge'] ?? ''))) {
             throw new \RuntimeException('PKCE S256 wajib digunakan.', 400);
         }
-        if (($p['resource'] ?? '') !== '' && rtrim($p['resource'], '/') !== rtrim((string)($this->config['mcp']['base_url'] ?? ''), '/')) {
+        if (($p['resource'] ?? '') !== ''
+            && TokenService::normalizeResource((string)$p['resource']) !== TokenService::normalizeResource((string)($this->config['mcp']['base_url'] ?? ''))) {
             throw new \RuntimeException('Parameter resource tidak sesuai MCP server ini.', 400);
         }
     }

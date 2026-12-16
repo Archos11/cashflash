@@ -28,7 +28,7 @@ Bayangkan aplikasi seperti sebuah kantor layanan:
 | `/index.php` (web root = `public/`) | `public/index.php` | Menampilkan halaman login/daftar lewat `PageController::authPage()`. |
 | `/app.php` | `public/app.php` | Menampilkan shell dashboard SPA lewat `PageController::dashboardPage()`. |
 | `/api.php?action=...` | `public/api.php` | API pusat: memetakan action ke controller. |
-| `/mcp.php` atau `/mcp` | `public/mcp.php` | Endpoint MCP Streamable HTTP (Bearer token). |
+| `/mcp` (kanonik) atau `/mcp.php` (alias) | `public/mcp.php` | Endpoint MCP Streamable HTTP (Bearer token). |
 | `/mcp-tokens.php` | `public/mcp-tokens.php` | Halaman web kelola Personal Access Token (session + CSRF). |
 | `/oauth/authorize.php` | `public/oauth/authorize.php` | Halaman login + persetujuan OAuth. |
 | `/oauth/token.php` | `public/oauth/token.php` | Tukar authorization code / refresh token. |
@@ -322,6 +322,8 @@ Tiga tempat yang mengatur rewrite:
 2. `public/.htaccess` — untuk Apache yang document root-nya `public/`.
 3. `public/router.php` — untuk PHP built-in server (`php -S`) dan PaaS. File ini mengembalikan `false` untuk path lain agar aset statis tetap dilayani.
 
+`/mcp` adalah URL kanonik yang dipakai `MCP_BASE_URL`. `/mcp.php` tetap dilayani sebagai alias agar klien yang sudah terhubung tidak perlu diubah.
+
 Detail MCP ada di [06 — Cara Kerja MCP](06-mcp-cara-kerja.md).
 
 ---
@@ -347,7 +349,7 @@ Tanpa mengubah kode sekarang, berikut peta konseptualnya:
 3. **401** → belum login atau session cookie tidak terkirim (cek `APP_URL`, HTTPS, dan domain).
 4. **403** → role tidak sesuai (misalnya `monitor` mencoba menulis).
 5. **Halaman blank** → buka console browser; biasanya modul JS gagal dimuat atau renderer belum terdaftar.
-6. **`/mcp` 404 tetapi `/mcp.php` jalan** → `mod_rewrite`/`AllowOverride` belum aktif, atau `public/router.php` tidak dipakai saat `php -S`.
+6. **`/mcp` 404** → `mod_rewrite`/`AllowOverride` belum aktif, atau `public/router.php` tidak dipakai saat `php -S`. Jika `/mcp.php` masih berhasil, masalahnya pasti routing, bukan autentikasi.
 7. **Aset CSS/JS 404 di subfolder** → cek `APP_URL` dan path relatif di shell dashboard.
 
 ---

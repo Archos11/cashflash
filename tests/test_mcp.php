@@ -53,6 +53,12 @@ $check(!TokenService::validRedirectUri('https://example.com/cb#frag'), 'Redirect
 $check(TokenService::filterScopes(['finance:read', 'admin'], ['finance:read', 'finance:write']) === ['finance:read'],
     'Scope filtering membuang scope tidak dikenal');
 
+// 3b. Audience binding: alias /mcp.php == kanonik /mcp
+$check(TokenService::normalizeResource('https://domain/mcp.php/') === 'https://domain/mcp'
+    && TokenService::normalizeResource('https://domain/mcp') === 'https://domain/mcp'
+    && TokenService::normalizeResource('https://domain/mcp-tokens') === 'https://domain/mcp-tokens',
+    'Audience /mcp.php dinormalkan ke /mcp tanpa mengubah path lain');
+
 // 4. Daftar tool lengkap & konsisten
 $registry = new ToolRegistry();
 $tools = $registry->all();

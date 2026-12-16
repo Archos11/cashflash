@@ -98,6 +98,16 @@ final class TokenService
         return $host === 'localhost' || $host === '127.0.0.1' || $host === '::1';
     }
 
+    /**
+     * Audience RFC 8707 disamakan agar /mcp.php (alias lama) == /mcp (kanonik).
+     * Tanpa ini, klien yang sudah terhubung gagal refresh token setelah URL MCP berubah.
+     */
+    public static function normalizeResource(string $resource): string
+    {
+        $resource = rtrim(trim($resource), '/');
+        return str_ends_with($resource, '/mcp.php') ? substr($resource, 0, -4) : $resource;
+    }
+
     /** @return string[] */
     public static function redirectUrisFromJson(?string $json): array
     {

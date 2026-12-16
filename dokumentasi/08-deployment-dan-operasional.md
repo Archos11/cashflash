@@ -41,7 +41,7 @@ DB_SSLMODE=verify-full
 # DB_SSLROOTCERT=system   # libpq 17+ dengan CA sistem
 
 MCP_ENABLED=true
-MCP_BASE_URL=https://domain-anda.com/mcp.php
+MCP_BASE_URL=https://domain-anda.com/mcp
 MCP_ISSUER_URL=https://domain-anda.com
 ```
 
@@ -264,6 +264,7 @@ Gunakan `$PORT` persis dari platform. Built-in server PHP single-threaded; memad
 | `database/migrations/001_mcp.sql` | Lima tabel MCP (`mcp_oauth_clients`, `mcp_oauth_codes`, `mcp_oauth_tokens`, `mcp_personal_tokens`, `mcp_sessions`). |
 | `database/migrations/002_integrity.sql` | Batasan integritas tambahan. |
 | `database/migrations/003_savings_wallet_flow.sql` | Alur tabungan & wallet. |
+| `database/migrations/004_mcp_resource_canonical.sql` | Menyamakan audience token OAuth ke URL kanonik `/mcp`. |
 
 Semua migrasi idempoten (`CREATE TABLE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`). Jalankan:
 
@@ -326,7 +327,7 @@ Aplikasi membuat folder cache otomatis dengan izin `0770`. Jika gagal menulis ca
 ### 10.1 Yang wajib benar
 
 1. `MCP_ENABLED=true`.
-2. `MCP_BASE_URL` = URL endpoint final, mis. `https://domain-anda.com/mcp.php`.
+2. `MCP_BASE_URL` = URL endpoint final, mis. `https://domain-anda.com/mcp`.
 3. `MCP_ISSUER_URL` = origin final, mis. `https://domain-anda.com`.
 4. `APP_URL` = origin final.
 5. HTTPS publik port 443 dengan sertifikat valid.
@@ -337,7 +338,7 @@ Aplikasi membuat folder cache otomatis dengan izin `0770`. Jika gagal menulis ca
 
 ```bash
 # Harus 401 + WWW-Authenticate
-curl -i https://domain-anda.com/mcp.php \
+curl -i https://domain-anda.com/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"ping"}'
@@ -388,7 +389,7 @@ Panduan per aplikasi: [panduan-konektor.md](panduan-konektor.md).
 11. `php bin/migrate-mcp.php` berhasil.
 12. `MCP_BASE_URL` dan `MCP_ISSUER_URL` memakai HTTPS yang sama dengan URL klien.
 13. `/.well-known/oauth-authorization-server` dan `/.well-known/oauth-protected-resource` mengembalikan JSON.
-14. `POST /mcp.php` tanpa Bearer → `401` + `WWW-Authenticate`.
+14. `POST /mcp` tanpa Bearer → `401` + `WWW-Authenticate`.
 15. Alur OAuth diuji dari connector, atau smoke test dengan PAT.
 16. Backup database otomatis dan retensi bukti struk sudah diputuskan.
 17. Log server tidak berisi token, password, atau isi `.env`.
@@ -470,7 +471,7 @@ Jangan melakukan rollback database tanpa backup terbaru. Perubahan skema bisa me
 | `could not find driver` | `pdo_pgsql` tidak aktif | Pasang/aktifkan ekstensi. |
 | Koneksi DB ditolak | Kredensial/SSL salah | Cek `DB_*`, `DB_SSLMODE`, CA bundle. |
 | Error pooler saat insert | Prepared statement asli di PgBouncer | Pastikan `ATTR_EMULATE_PREPARES => true`, atau pakai endpoint direct. |
-| `/mcp` 404 tetapi `/mcp.php` jalan | Rewrite belum aktif | Aktifkan `mod_rewrite`/`AllowOverride`, atau pakai `public/router.php`. |
+| `/mcp` 404 | Rewrite belum aktif | Aktifkan `mod_rewrite`/`AllowOverride`, atau pakai `public/router.php`. Jika `/mcp.php` masih berhasil, masalahnya pasti routing. |
 | Connector cloud tidak connect | Server tidak publik, port bukan 443, TLS invalid | Deploy HTTPS publik; cek firewall dan sertifikat. |
 | OAuth `redirect_uri` mismatch | Client manual salah callback | Pakai DCR/CIMD atau daftarkan callback persis. |
 | Token tiba-tiba invalid | Domain/URL berubah, audience tidak cocok | Samakan `APP_URL`, `MCP_BASE_URL`, `MCP_ISSUER_URL`; autentikasi ulang. |
@@ -499,7 +500,7 @@ php tests/test_reset_flow.php
 php bin/migrate-mcp.php
 
 # Smoke test HTTP (server hidup + token)
-MCP_TEST_URL=https://domain-anda.com/mcp.php \
+MCP_TEST_URL=https://domain-anda.com/mcp \
 MCP_TEST_TOKEN=cfl_xxx \
 php tests/mcp_smoke.php
 ```

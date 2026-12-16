@@ -12,10 +12,10 @@ Dokumen ini menjelaskan arsitektur, routing, autentikasi, protokol, database, da
 
 | Transport | Dipakai oleh | Cara kerja |
 |---|---|---|
-| **Streamable HTTP** | Claude.ai, ChatGPT Web, Gemini Developer Mode, Cursor remote, n8n, klien API | Klien mengirim JSON-RPC lewat `POST https://domain/mcp.php`. |
+| **Streamable HTTP** | Claude.ai, ChatGPT Web, Gemini Developer Mode, Cursor remote, n8n, klien API | Klien mengirim JSON-RPC lewat `POST https://domain/mcp`. |
 | **stdio** | Claude Desktop, Claude Code, Codex/ChatGPT Desktop, Gemini CLI/Antigravity, Cursor lokal | Klien menjalankan `php bin/mcp-stdio.php` sebagai proses anak, lalu bertukar JSON per baris lewat stdin/stdout. |
 
-Transport HTTP+SSE lama **tidak** disediakan. `GET /mcp.php` sengaja membalas `405 Method Not Allowed`.
+Transport HTTP+SSE lama **tidak** disediakan. `GET /mcp` sengaja membalas `405 Method Not Allowed` (alias `/mcp.php` berperilaku sama).
 
 ### Tiga skrip jembatan
 
@@ -93,7 +93,7 @@ Semua jalur memakai `JsonRpc`, `ToolRegistry`, dan `TokenGuard` yang sama. Tidak
 
 ```env
 MCP_ENABLED=true
-MCP_BASE_URL=https://domain-anda.com/mcp.php
+MCP_BASE_URL=https://domain-anda.com/mcp
 MCP_ISSUER_URL=https://domain-anda.com
 MCP_ACCESS_TOKEN_TTL=3600
 MCP_REFRESH_TOKEN_TTL=2592000
@@ -123,7 +123,7 @@ Token OAuth disimpan bersama kolom `resource`. Saat dipakai, `TokenGuard` memban
 resource token == MCP_BASE_URL
 ```
 
-Jika berbeda (misalnya token diterbitkan untuk `http://localhost:8000/mcp.php` lalu dipakai di `https://domain.com/mcp.php`), token dianggap tidak valid. Ini melindungi dari token yang dipakai ulang di server lain.
+Jika berbeda (misalnya token diterbitkan untuk `http://localhost:8000/mcp` lalu dipakai di `https://domain.com/mcp`), token dianggap tidak valid. Ini melindungi dari token yang dipakai ulang di server lain. Akhiran `/mcp.php` dan `/mcp` dinormalkan ke bentuk kanonik sebelum dibandingkan, sehingga alias lama tetap diterima.
 
 `MCP_BASE_URL` juga harus konsisten dengan `APP_URL`; jika tidak, cookie dan redirect OAuth bisa kacau.
 
@@ -133,8 +133,8 @@ Jika berbeda (misalnya token diterbitkan untuk `http://localhost:8000/mcp.php` l
 
 | URL | File | Keterangan |
 |---|---|---|
-| `/mcp.php` | `public/mcp.php` | Selalu berfungsi bila PHP diizinkan. |
-| `/mcp` | rewrite ke `public/mcp.php` | Butuh `mod_rewrite` atau `public/router.php`. |
+| `/mcp` | rewrite ke `public/mcp.php` | **Kanonik** (`MCP_BASE_URL`). Butuh `mod_rewrite` atau `public/router.php`. |
+| `/mcp.php` | `public/mcp.php` | Alias lama, tetap dilayani agar klien yang sudah terhubung tidak putus. |
 | `/.well-known/oauth-protected-resource` | `public/oauth/metadata.php` | RFC 9728. |
 | `/.well-known/oauth-authorization-server` | `public/oauth/metadata.php` | RFC 8414. |
 | `/oauth/authorize` | `public/oauth/authorize.php` | Login + consent. |
@@ -149,14 +149,14 @@ Tiga lapisan rewrite:
 2. `public/.htaccess` — Apache dengan document root `public/`.
 3. `public/router.php` — PHP built-in server dan PaaS. Mengembalikan `false` untuk path lain agar aset statis tetap dilayani.
 
-Jika `/mcp` 404 tetapi `/mcp.php` berhasil, hampir pasti rewrite belum aktif. Ini bukan bug autentikasi.
+Jika `/mcp` 404, hampir pasti rewrite belum aktif (atau `public/router.php` tidak dipakai saat `php -S`). Jika `/mcp.php` masih berhasil, masalahnya pasti routing, bukan autentikasi.
 
 ---
 
 ## 5. Perjalanan satu request HTTP
 
 ```text
-1. Klien POST /mcp.php
+1. Klien POST /mcp
    Header: Authorization: Bearer cfl_...
            Content-Type: application/json
            Accept: application/json, text/event-stream
@@ -207,7 +207,7 @@ Ciri: ada `initialize` dan `Mcp-Session-Id`.
 3. Server membuat session di `mcp_sessions` dan mengembalikan header `Mcp-Session-Id`.
 4. Klien mengirim `notifications/initialized`.
 5. Semua request berikutnya **wajib** menyertakan `Mcp-Session-Id`.
-6. `DELETE /mcp.php` dengan session yang valid menghapus session.
+6. `DELETE /mcp` dengan session yang valid menghapus session.
 
 Detail session:
 
@@ -348,7 +348,7 @@ Saran: satu token per klien agar bisa dicabut terpisah.
 Alur untuk connector web:
 
 ```text
-1. Klien memanggil /mcp.php tanpa token
+1. Klien memanggil /mcp tanpa token
    → 401 + WWW-Authenticate: resource_metadata=".../.well-known/oauth-protected-resource"
 
 2. Klien membaca metadata resource:
@@ -547,7 +547,7 @@ Semua token/code/session disimpan sebagai hash. Membaca tabel tidak langsung mem
 Daftarkan URL:
 
 ```text
-https://domain-anda.com/mcp.php
+https://domain-anda.com/mcp
 ```
 
 Pilih autentikasi OAuth. Untuk ChatGPT/Gemini, DCR biasanya otomatis. Jika memakai client manual, daftarkan callback yang diminta aplikasi.
@@ -584,7 +584,7 @@ Tidak perlu server web. Proses PHP membaca token dari environment, lalu berbicar
       "command": "php",
       "args": ["C:/path/ke/cashflash-mcp/bin/mcp-http-bridge.php"],
       "env": {
-        "MCP_URL": "http://127.0.0.1:8000/mcp.php",
+        "MCP_URL": "http://127.0.0.1:8000/mcp",
         "MCP_TOKEN": "cfl_...."
       }
     }
@@ -603,7 +603,7 @@ Berguna saat server `php -S` sudah berjalan dan Anda ingin klien desktop tetap m
       "command": "php",
       "args": ["C:/path/ke/cashflash-mcp/bin/mcp-oauth-bridge.php"],
       "env": {
-        "MCP_URL": "http://127.0.0.1:8000/mcp.php",
+        "MCP_URL": "http://127.0.0.1:8000/mcp",
         "MCP_ISSUER": "http://127.0.0.1:8000",
         "MCP_TOKEN_FILE": "C:/path/ke/cashflash-mcp/storage/private/mcp/claude-desktop-oauth.json"
       }
@@ -734,7 +734,7 @@ php tests/test_mcp.php
 php bin/migrate-mcp.php
 
 # Smoke test endpoint (server harus hidup)
-MCP_TEST_URL=https://domain-anda.com/mcp.php \
+MCP_TEST_URL=https://domain-anda.com/mcp \
 MCP_TEST_TOKEN=cfl_xxx \
 php tests/mcp_smoke.php
 ```
@@ -742,7 +742,7 @@ php tests/mcp_smoke.php
 Cek manual dengan `curl`:
 
 ```bash
-curl -i https://domain-anda.com/mcp.php \
+curl -i https://domain-anda.com/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'

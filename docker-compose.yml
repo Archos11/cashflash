@@ -25,7 +25,7 @@ services:
       DB_SSLMODE: disable
       UPLOAD_MAX_BYTES: 5242880
       MCP_ENABLED: ${MCP_ENABLED:-true}
-      MCP_BASE_URL: ${MCP_BASE_URL:-http://localhost:8000/mcp.php}
+      MCP_BASE_URL: ${MCP_BASE_URL:-http://localhost:8000/mcp}
       MCP_ISSUER_URL: ${MCP_ISSUER_URL:-http://localhost:8000}
       MCP_ACCESS_TOKEN_TTL: ${MCP_ACCESS_TOKEN_TTL:-3600}
       MCP_REFRESH_TOKEN_TTL: ${MCP_REFRESH_TOKEN_TTL:-2592000}
