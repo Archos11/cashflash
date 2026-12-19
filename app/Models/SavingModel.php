@@ -32,16 +32,7 @@ final class SavingModel extends BaseModel
 
     public function listAllocationsByUser(int $userId): array
     {
-        $stmt = $this->db()->prepare(
-            "SELECT t.id_tabungan AS savings_goal_id, t.id_akun AS account_id, a.nama AS account_name,
-                    SUM(CASE WHEN t.jenis = 'lock' THEN t.nominal WHEN t.jenis = 'unlock' THEN -t.nominal ELSE 0 END) AS locked_amount
-             FROM transaksi t
-             JOIN akun a ON a.id_akun = t.id_akun
-             WHERE t.id_pengguna = :user AND t.dihapus_pada IS NULL AND t.id_tabungan IS NOT NULL AND t.jenis IN ('lock','unlock')
-             GROUP BY t.id_tabungan, t.id_akun, a.nama
-             HAVING SUM(CASE WHEN t.jenis = 'lock' THEN t.nominal WHEN t.jenis = 'unlock' THEN -t.nominal ELSE 0 END) > 0
-             ORDER BY a.nama"
-        );
+        $stmt = $this->db()->prepare('SELECT * FROM fn_tabungan_alokasi_per_akun(:user)');
         $stmt->execute(['user' => $userId]);
         return $stmt->fetchAll();
     }

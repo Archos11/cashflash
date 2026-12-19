@@ -21,19 +21,7 @@ final class TransactionModel extends BaseModel
 
     public function listRecentByUser(int $userId, int $limit = 150): array
     {
-        $stmt = $this->db()->prepare(
-            'SELECT t.id_transaksi AS id, t.jenis AS type, t.kategori AS category, t.keterangan AS description,
-                    t.nominal AS amount, t.id_akun AS account_id, t.id_akun_tujuan AS destination_account_id,
-                    t.id_tabungan AS savings_goal_id, t.tanggal AS occurred_at, t.sumber AS source,
-                    a.nama AS account_name, da.nama AS destination_account_name, sg.nama AS savings_goal_name
-             FROM transaksi t
-             LEFT JOIN akun a ON a.id_akun = t.id_akun
-             LEFT JOIN akun da ON da.id_akun = t.id_akun_tujuan
-             LEFT JOIN tabungan sg ON sg.id_tabungan = t.id_tabungan
-             WHERE t.id_pengguna = :user AND t.dihapus_pada IS NULL
-             ORDER BY t.tanggal DESC, t.id_transaksi DESC
-             LIMIT :lim'
-        );
+        $stmt = $this->db()->prepare('SELECT * FROM fn_transaksi_terbaru(:user, :lim)');
         $stmt->bindValue(':user', $userId, \PDO::PARAM_INT);
         $stmt->bindValue(':lim', $limit, \PDO::PARAM_INT);
         $stmt->execute();
@@ -99,17 +87,7 @@ final class TransactionModel extends BaseModel
     /** @return array<string, mixed>|null */
     public function findOwned(int $userId, int $id): ?array
     {
-        $stmt = $this->db()->prepare(
-            'SELECT t.id_transaksi AS id, t.jenis AS type, t.kategori AS category, t.keterangan AS description,
-                    t.nominal AS amount, t.id_akun AS account_id, t.id_akun_tujuan AS destination_account_id,
-                    t.id_tabungan AS savings_goal_id, t.tanggal AS occurred_at, t.sumber AS source,
-                    a.nama AS account_name, da.nama AS destination_account_name, sg.nama AS savings_goal_name
-             FROM transaksi t
-             LEFT JOIN akun a ON a.id_akun = t.id_akun
-             LEFT JOIN akun da ON da.id_akun = t.id_akun_tujuan
-             LEFT JOIN tabungan sg ON sg.id_tabungan = t.id_tabungan
-             WHERE t.id_transaksi = :id AND t.id_pengguna = :user AND t.dihapus_pada IS NULL'
-        );
+        $stmt = $this->db()->prepare('SELECT * FROM fn_transaksi_detail(:user, :id)');
         $stmt->execute(['id' => $id, 'user' => $userId]);
         $row = $stmt->fetch();
         return $row ?: null;
@@ -117,18 +95,10 @@ final class TransactionModel extends BaseModel
 
     public function monthlyTotals(int $userId): array
     {
-        $income = $this->db()->prepare(
-            "SELECT COALESCE(SUM(nominal),0) FROM transaksi
-             WHERE id_pengguna = :user AND jenis = 'income' AND dihapus_pada IS NULL
-               AND date_trunc('month', tanggal) = date_trunc('month', CURRENT_DATE)"
-        );
+        $income = $this->db()->prepare('SELECT fn_total_pemasukan_bulan_ini(:user)');
         $income->execute(['user' => $userId]);
 
-        $expense = $this->db()->prepare(
-            "SELECT COALESCE(SUM(nominal),0) FROM transaksi
-             WHERE id_pengguna = :user AND jenis = 'expense' AND dihapus_pada IS NULL
-               AND date_trunc('month', tanggal) = date_trunc('month', CURRENT_DATE)"
-        );
+        $expense = $this->db()->prepare('SELECT fn_total_pengeluaran_bulan_ini(:user)');
         $expense->execute(['user' => $userId]);
 
         return [

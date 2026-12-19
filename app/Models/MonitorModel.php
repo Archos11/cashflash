@@ -195,17 +195,7 @@ final class MonitorModel extends BaseModel
 
     public function listReportsForOwnerWithEvidenceCount(int $userId): array
     {
-        $stmt = $this->db()->prepare(
-            'SELECT r.id_laporan AS id, r.judul AS title, r.keterangan AS description, r.status,
-                    r.catatan_admin AS admin_note, r.dibuat_pada AS created_at,
-                    u.nama AS reporter_name, COUNT(re.id_bukti_laporan) AS evidence_count
-             FROM laporan r
-             JOIN pengguna u ON u.id_pengguna = r.id_pelapor
-             LEFT JOIN bukti_laporan re ON re.id_laporan = r.id_laporan
-             WHERE r.id_pemilik = :user
-             GROUP BY r.id_laporan, u.nama
-             ORDER BY r.dibuat_pada DESC'
-        );
+        $stmt = $this->db()->prepare('SELECT * FROM fn_laporan_pemilik_dengan_bukti(:user)');
         $stmt->execute(['user' => $userId]);
         return $stmt->fetchAll();
     }

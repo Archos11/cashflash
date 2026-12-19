@@ -21,13 +21,7 @@ final class DebtModel extends BaseModel
 
     public function listByUser(int $userId): array
     {
-        $stmt = $this->db()->prepare(
-            "SELECT id_hutang_piutang AS id, jenis_hutang AS debt_type, nama_orang AS person_name,
-                    keterangan AS description, total_nominal AS total_amount, sisa_nominal AS remaining_amount,
-                    jatuh_tempo AS due_date,
-                    CASE WHEN status = 'settled' THEN 'settled' WHEN jatuh_tempo < CURRENT_DATE THEN 'overdue' ELSE 'active' END AS status
-             FROM hutang_piutang WHERE id_pengguna = :user ORDER BY jatuh_tempo NULLS LAST, dibuat_pada DESC"
-        );
+        $stmt = $this->db()->prepare('SELECT * FROM fn_hutang_piutang_list(:user)');
         $stmt->execute(['user' => $userId]);
         return $stmt->fetchAll();
     }

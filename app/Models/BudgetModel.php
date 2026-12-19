@@ -28,15 +28,7 @@ final class BudgetModel extends BaseModel
 
     public function listSpendByUser(int $userId): array
     {
-        $stmt = $this->db()->prepare(
-            "SELECT date_trunc('month', tanggal)::date AS month, kategori AS category,
-                    SUM(CASE WHEN jenis = 'expense' THEN nominal WHEN jenis = 'income' AND kategori = 'Investasi' THEN -nominal ELSE 0 END) AS spent
-             FROM transaksi
-             WHERE id_pengguna = :user AND dihapus_pada IS NULL
-               AND tanggal >= (date_trunc('month', CURRENT_DATE) - INTERVAL '23 months')::date
-             GROUP BY date_trunc('month', tanggal)::date, kategori
-             ORDER BY month DESC, kategori"
-        );
+        $stmt = $this->db()->prepare('SELECT * FROM fn_anggaran_spend_per_bulan(:user)');
         $stmt->execute(['user' => $userId]);
         return $stmt->fetchAll();
     }
@@ -59,11 +51,7 @@ final class BudgetModel extends BaseModel
 
         $month = date('Y-m-01', strtotime($month));
         $stmt = $this->db()->prepare(
-            'INSERT INTO anggaran (id_pengguna, bulan, kategori, batas_nominal)
-             VALUES (:user, :month, :category, :amount)
-             ON CONFLICT (id_pengguna, bulan, kategori)
-             DO UPDATE SET batas_nominal = EXCLUDED.batas_nominal, diperbarui_pada = NOW()
-             RETURNING id_anggaran'
+            'SELECT fn_simpan_anggaran(:user, :month, :category, :amount)'
         );
         $stmt->execute(['user' => $userId, 'month' => $month, 'category' => $category, 'amount' => $amount]);
         $id = (int)$stmt->fetchColumn();
