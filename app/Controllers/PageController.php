@@ -39,6 +39,9 @@ final class PageController extends BaseController
 
         $publicDir = dirname(__DIR__, 2) . '/public';
         $v = (string)max(
+            (int)@filemtime($publicDir . '/assets/css/app.css'),
+            (int)@filemtime($publicDir . '/assets/css/finance-theme.css'),
+            (int)@filemtime($publicDir . '/assets/css/cashflash-theme.css'),
             (int)@filemtime($publicDir . '/assets/css/layout.css'),
             (int)@filemtime($publicDir . '/assets/css/mobile.css'),
             (int)@filemtime($publicDir . '/assets/css/news.css'),

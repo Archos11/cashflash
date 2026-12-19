@@ -1015,14 +1015,20 @@ textarea:focus-visible {
 }
 
 #app-modal .modal-content {
+  max-height: calc(100vh - 3.5rem);
+  max-height: calc(100dvh - 3.5rem);
+  display: flex;
+  flex-direction: column;
   border: 1px solid rgba(220, 235, 215, 0.85);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(15, 35, 15, 0.20);
 }
 
-/* Isi modal AI harus bisa menggulir mandiri — header tetap terlihat. */
+/* Isi modal (termasuk form konfirmasi AI) menggulir mandiri di desktop & mobile — header tetap terlihat. */
+#app-modal .modal-body,
 #app-modal .ai-modal-body {
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
